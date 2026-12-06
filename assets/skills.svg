@@ -1,0 +1,1036 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="100%" height="100%" aria-labelledby="react-ts-title react-ts-desc">
+  <defs>
+    
+    <linearGradient id="rts-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07152D" />
+      <stop offset="55%" stop-color="#0A2140" />
+      <stop offset="100%" stop-color="#061226" />
+    </linearGradient>
+
+    <linearGradient id="rts-panel-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0E284C" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#081A33" stop-opacity="0.95" />
+    </linearGradient>
+
+    <linearGradient id="rts-card-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#143562" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#102B50" stop-opacity="0.96" />
+    </linearGradient>
+
+    <linearGradient id="rts-header-rule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2F81F7" stop-opacity="0.15" />
+      <stop offset="40%" stop-color="#2F81F7" stop-opacity="0.9" />
+      <stop offset="75%" stop-color="#39D0D8" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#39D0D8" stop-opacity="0.15" />
+    </linearGradient>
+	
+	<linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2F81F7" />
+      <stop offset="100%" stop-color="#39D0D8" />
+    </linearGradient>
+
+    <radialGradient id="rts-nucleus-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#39D0D8" stop-opacity="0.68" />
+      <stop offset="45%" stop-color="#2F81F7" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#2F81F7" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="rts-node-cyan" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#1B567E" />
+      <stop offset="65%" stop-color="#0E2E4F" />
+      <stop offset="100%" stop-color="#07182E" />
+    </radialGradient>
+
+    <radialGradient id="rts-node-blue" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#1D4585" />
+      <stop offset="65%" stop-color="#0F274B" />
+      <stop offset="100%" stop-color="#07152D" />
+    </radialGradient>
+
+    <radialGradient id="rts-node-teal" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#155E70" />
+      <stop offset="65%" stop-color="#0C3144" />
+      <stop offset="100%" stop-color="#071728" />
+    </radialGradient>
+
+    
+    <filter id="rts-glow-node" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="rts-glow-orbit" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="rts-panel-shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#030A17" flood-opacity="0.55" />
+    </filter>
+	
+	
+	<filter id="neonGlow" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="2.8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <pattern id="rts-circuit-pattern" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1C568A" stroke-width="0.5" stroke-opacity="0.16" />
+      <circle cx="0" cy="0" r="1.2" fill="#2F81F7" fill-opacity="0.26" />
+      <path d="M 10 48 L 10 38 L 20 28" fill="none" stroke="#39D0D8" stroke-width="0.6" stroke-opacity="0.14" />
+      <circle cx="20" cy="28" r="1.3" fill="#39D0D8" fill-opacity="0.22" />
+    </pattern>
+
+    
+    <clipPath id="rts-left-clip">
+      <rect x="36" y="116" width="416" height="548" rx="16" />
+    </clipPath>
+
+    <clipPath id="rts-right-slide-clip">
+      <rect x="476" y="168" width="684" height="444" rx="12" />
+    </clipPath>
+
+    
+    
+    <path id="rts-base-ellipse" d="M -168,0 A 168,64 0 1,0 168,0 A 168,64 0 1,0 -168,0 Z" fill="none" />
+
+    
+    
+    <g id="rts-ic-python">
+      <path d="M-3.8,-8.5 C-7.2,-8.5 -7.2,-6 -7.2,-4.5 L-7.2,-2.5 L0,-2.5 L0,-1.5 L-8.8,-1.5 C-10.3,-1.5 -11.3,0.2 -11.3,3 C-11.3,5.8 -10,7.5 -7.8,7.5 L-5.8,7.5 L-5.8,4.5 C-5.8,2.8 -4.3,1.5 -2.3,1.5 L4.5,1.5 C6.2,1.5 7.5,0.2 7.5,-1.5 L7.5,-5.5 C7.5,-7.2 5.8,-8.5 3.5,-8.5 Z" fill="#39D0D8" />
+      <circle cx="-4" cy="-6" r="1.1" fill="#07152D" />
+      <path d="M3.8,8.5 C7.2,8.5 7.2,6 7.2,4.5 L7.2,2.5 L0,2.5 L0,1.5 L8.8,1.5 C10.3,1.5 11.3,-0.2 11.3,-3 C11.3,-5.8 10,-7.5 7.8,-7.5 L5.8,-7.5 L5.8,-4.5 C5.8,-2.8 4.3,-1.5 2.3,-1.5 L-4.5,-1.5 C-6.2,-1.5 -7.5,-0.2 -7.5,1.5 L-7.5,5.5 C-7.5,7.2 -5.8,8.5 -3.5,8.5 Z" fill="#2F81F7" />
+      <circle cx="4" cy="6" r="1.1" fill="#07152D" />
+    </g>
+
+    <g id="rts-ic-sql">
+      <ellipse cx="0" cy="-6" rx="8.5" ry="3.2" fill="#39D0D8" />
+      <path d="M-8.5,-6 L-8.5,5.5 C-8.5,7.3 -4.7,8.7 0,8.7 C4.7,8.7 8.5,7.3 8.5,5.5 L8.5,-6 C8.5,-4.2 4.7,-2.8 0,-2.8 C-4.7,-2.8 -8.5,-4.2 -8.5,-6 Z" fill="#1C568A" stroke="#39D0D8" stroke-width="1.2" />
+      <path d="M-8.5,-0.5 C-8.5,1.3 -4.7,2.7 0,2.7 C4.7,2.7 8.5,1.3 8.5,-0.5" fill="none" stroke="#39D0D8" stroke-width="1.2" />
+    </g>
+
+    <g id="rts-ic-cpp">
+      <path d="M7.5,-5.2 A9,9 0 1,0 7.5,5.2" fill="none" stroke="#2F81F7" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M-1,-2.5 L3,-2.5 M1,-4.5 L1,-0.5" stroke="#39D0D8" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M4.5,-2.5 L8.5,-2.5 M6.5,-4.5 L6.5,-0.5" stroke="#39D0D8" stroke-width="1.8" stroke-linecap="round" />
+    </g>
+
+    <g id="rts-ic-html">
+      <polygon points="-8,-9 8,-9 6.6,6.8 0,9.5 -6.6,6.8" fill="#13335E" stroke="#39D0D8" stroke-width="1.4" />
+      <polyline points="4.5,-4.5 -3.5,-4.5 -3,-0.5 3.8,-0.5 3.3,4.2 0,5.3 -3.3,4.2 -3.5,2" fill="none" stroke="#39D0D8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <g id="rts-ic-css">
+      <polygon points="-8,-9 8,-9 6.6,6.8 0,9.5 -6.6,6.8" fill="#102B50" stroke="#2F81F7" stroke-width="1.4" />
+      <polyline points="-4,-4.5 4,-4.5 3.4,4.3 0,5.4 -3.4,4.3" fill="none" stroke="#2F81F7" stroke-width="1.5" />
+      <line x1="-3.5" y1="-0.8" x2="3.6" y2="-0.8" stroke="#39D0D8" stroke-width="1.5" />
+    </g>
+
+    <g id="rts-ic-js">
+      <rect x="-8.5" y="-8.5" width="17" height="17" rx="2.5" fill="#12325C" stroke="#39D0D8" stroke-width="1.4" />
+      <path d="M-2.2,-3.5 L-2.2,3.2 C-2.2,4.8 -3.3,5.6 -4.8,5.6 C-5.8,5.6 -6.5,5.2 -6.9,4.6" fill="none" stroke="#39D0D8" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M6.3,-2.8 C5.8,-3.5 5,-3.8 4.1,-3.8 C2.7,-3.8 1.9,-3.1 1.9,-2.1 C1.9,-1 3,-0.5 4.3,0 C5.8,0.6 6.7,1.3 6.7,2.8 C6.7,4.4 5.4,5.5 3.5,5.5 C2.1,5.5 1.1,5 0.5,4.1" fill="none" stroke="#2F81F7" stroke-width="1.8" stroke-linecap="round" />
+    </g>
+
+    <g id="rts-ic-git">
+      <rect x="-6.2" y="-6.2" width="12.4" height="12.4" rx="2.4" transform="rotate(45 0 0)" fill="#13335E" stroke="#39D0D8" stroke-width="1.5" />
+      <circle cx="-2.2" cy="-2.5" r="1.7" fill="#39D0D8" />
+      <circle cx="-2.2" cy="3.2" r="1.7" fill="#2F81F7" />
+      <circle cx="3.2" cy="0.2" r="1.7" fill="#F0F6FC" />
+      <path d="M-2.2,-0.8 L-2.2,1.5 M-2.2,-0.8 L1.8,-0.4" stroke="#39D0D8" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+
+    <g id="rts-ic-github">
+      <circle cx="0" cy="0" r="8.8" fill="#0C2444" stroke="#39D0D8" stroke-width="1.4" />
+      <circle cx="-3" cy="-1.2" r="1.3" fill="#F0F6FC" />
+      <circle cx="3" cy="-1.2" r="1.3" fill="#F0F6FC" />
+      <path d="M-6.5,5.5 C-5.5,3.5 -3.2,3 -3.2,1.5 C-4.8,0.8 -5.5,-1 -5.2,-3.2 C-5,-4.5 -4.3,-5.5 -3.6,-6.2 C-3.3,-5.3 -2.2,-4.8 0,-4.8 C2.2,-4.8 3.3,-5.3 3.6,-6.2 C4.3,-5.5 5,-4.5 5.2,-3.2 C5.5,-1 4.8,0.8 3.2,1.5 C3.2,3 5.5,3.5 6.5,5.5" fill="none" stroke="#F0F6FC" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+
+    <g id="rts-ic-mysql">
+      <path d="M-8.5,3.5 C-5.5,3.5 -2.5,1 -0.5,-2.5 C1.5,-6 4.8,-7.5 8.2,-6.5 C6.2,-4.2 5.2,-1.8 5.5,0.8 C6.8,1.5 8.2,2.2 8.8,3.2 C6.8,3.8 4.2,3.4 2.2,2.2 C-1.2,4.2 -5.2,5.2 -8.5,3.5 Z" fill="#1C568A" stroke="#39D0D8" stroke-width="1.3" />
+      <circle cx="4.8" cy="-4.2" r="1" fill="#F0F6FC" />
+    </g>
+
+    
+    <g id="rts-ic-postgresql">
+      <path d="M-6.5,-2 C-7.5,-6.5 -4,-9 0,-9 C4,-9 7.5,-6.5 6.5,-2 C8.5,-1 9,2 7.5,4.2 C6.2,6 4.2,5.2 3.5,3.5 L3.5,8.5 L-3.5,8.5 L-3.5,3.5 C-4.2,5.2 -6.2,6 -7.5,4.2 C-9,2 -8.5,-1 -6.5,-2 Z" fill="#143B6E" stroke="#39D0D8" stroke-width="1.4" />
+      <circle cx="-2.4" cy="-3.5" r="1.1" fill="#F0F6FC" />
+      <circle cx="2.4" cy="-3.5" r="1.1" fill="#F0F6FC" />
+    </g>
+
+    <g id="rts-ic-powerbi">
+      <rect x="-7.5" y="1" width="3.4" height="7.5" rx="1" fill="#2F81F7" />
+      <rect x="-2.8" y="-3" width="3.4" height="11.5" rx="1" fill="#39D0D8" />
+      <rect x="1.9" y="-7.5" width="3.8" height="16" rx="1" fill="#7BE3E8" />
+    </g>
+
+    <g id="rts-ic-tableau">
+      <line x1="0" y1="-9" x2="0" y2="9" stroke="#39D0D8" stroke-width="1.6" />
+      <line x1="-9" y1="0" x2="9" y2="0" stroke="#2F81F7" stroke-width="1.6" />
+      <line x1="-5.5" y1="-5.5" x2="5.5" y2="5.5" stroke="#7BE3E8" stroke-width="1.3" />
+      <line x1="5.5" y1="-5.5" x2="-5.5" y2="5.5" stroke="#7BE3E8" stroke-width="1.3" />
+      <circle cx="0" cy="0" r="2.2" fill="#F0F6FC" />
+    </g>
+
+    <g id="rts-ic-excel">
+      <rect x="-8" y="-7.5" width="10" height="15" rx="1.5" fill="#144A5E" stroke="#39D0D8" stroke-width="1.3" />
+      <rect x="2" y="-6.5" width="6" height="13" rx="1" fill="#0F2C4C" stroke="#2F81F7" stroke-width="1.2" />
+      <path d="M-5.5,-3 L-0.5,3 M-0.5,-3 L-5.5,3" stroke="#F0F6FC" stroke-width="1.6" stroke-linecap="round" />
+    </g>
+
+    <g id="rts-ic-pandas">
+      <rect x="-6.5" y="-8.5" width="2.8" height="7.5" rx="1" fill="#2F81F7" />
+      <rect x="-6.5" y="2.5" width="2.8" height="6" rx="1" fill="#39D0D8" />
+      <rect x="-1.4" y="-4" width="2.8" height="5" rx="1" fill="#F0F6FC" />
+      <rect x="3.7" y="-8.5" width="2.8" height="6" rx="1" fill="#39D0D8" />
+      <rect x="3.7" y="-1" width="2.8" height="9.5" rx="1" fill="#2F81F7" />
+    </g>
+
+    <g id="rts-ic-numpy">
+      <polygon points="0,-9 8.5,-4.5 8.5,4.5 0,9 -8.5,4.5 -8.5,-4.5" fill="#123562" stroke="#2F81F7" stroke-width="1.4" />
+      <polyline points="-4.2,3.2 -4.2,-3.2 4.2,3.2 4.2,-3.2" fill="none" stroke="#39D0D8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <g id="rts-ic-matplotlib">
+      <circle cx="0" cy="0" r="8.2" fill="#0E294A" stroke="#39D0D8" stroke-width="1.4" />
+      <polygon points="0,0 -5,-5.5 0,-7.5" fill="#39D0D8" fill-opacity="0.7" />
+      <polygon points="0,0 5.5,-4.5 7.5,0" fill="#2F81F7" fill-opacity="0.75" />
+      <polygon points="0,0 4,6.2 -1,7.5" fill="#1C568A" fill-opacity="0.8" />
+      <polygon points="0,0 -6.5,3.5 -7.5,-1.5" fill="#7BE3E8" fill-opacity="0.6" />
+      <circle cx="0" cy="0" r="1.5" fill="#F0F6FC" />
+    </g>
+
+    <g id="rts-ic-seaborn">
+      <path d="M-8,3 C-5,-5 -2,-5 0,2 C2,7 5,6 8,-3" fill="none" stroke="#39D0D8" stroke-width="2" stroke-linecap="round" />
+      <path d="M-8,6 C-5,-1 -2,-1 0,5 C2,8.5 5,8 8,1" fill="none" stroke="#2F81F7" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+
+    <g id="rts-ic-jupyter">
+      <path d="M-7.5,-2.5 C-4,-6.8 4,-6.8 7.5,-2.5 C4,1.8 -4,1.8 -7.5,-2.5 Z" fill="none" stroke="#39D0D8" stroke-width="1.6" />
+      <path d="M-7.5,4.5 C-4,8.8 4,8.8 7.5,4.5" fill="none" stroke="#2F81F7" stroke-width="1.6" stroke-linecap="round" />
+      <circle cx="-5.5" cy="-7.5" r="1.5" fill="#F0F6FC" />
+      <circle cx="6.2" cy="-7.2" r="1.2" fill="#39D0D8" />
+      <circle cx="4.5" cy="8.2" r="1.4" fill="#2F81F7" />
+    </g>
+
+    
+    <g id="rts-ic-eda">
+      <polyline points="-8,5 -3,-1 1.5,2.5 7.5,-5.5" fill="none" stroke="#39D0D8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="-3" cy="-1" r="1.8" fill="#F0F6FC" />
+      <circle cx="1.5" cy="2.5" r="1.8" fill="#2F81F7" />
+      <circle cx="7.5" cy="-5.5" r="2" fill="#39D0D8" />
+    </g>
+
+    <g id="rts-ic-etl">
+      <rect x="-8.5" y="-6.5" width="5.2" height="5" rx="1" fill="#2F81F7" />
+      <rect x="-8.5" y="1.5" width="5.2" height="5" rx="1" fill="#1C568A" />
+      <path d="M-2.2,-4 L1.5,-4 L1.5,0 L4.5,0" fill="none" stroke="#39D0D8" stroke-width="1.6" stroke-linecap="round" />
+      <polygon points="4.5,-2.2 8.5,0 4.5,2.2" fill="#39D0D8" />
+    </g>
+
+    <g id="rts-ic-rpi">
+      <circle cx="0" cy="2" r="5.5" fill="#17466E" stroke="#39D0D8" stroke-width="1.5" />
+      <circle cx="-3.5" cy="-5.5" r="2.2" fill="#39D0D8" />
+      <circle cx="3.5" cy="-5.5" r="2.2" fill="#39D0D8" />
+      <circle cx="-6.8" cy="-1.5" r="1.7" fill="#2F81F7" />
+      <circle cx="6.8" cy="-1.5" r="1.7" fill="#2F81F7" />
+    </g>
+
+    <g id="rts-ic-esp32">
+      <rect x="-6.5" y="-6.5" width="13" height="13" rx="2" fill="#102B50" stroke="#39D0D8" stroke-width="1.5" />
+      <rect x="-3" y="-3" width="6" height="6" rx="0.8" fill="#2F81F7" />
+      <line x1="-4" y1="-6.5" x2="-4" y2="-9" stroke="#39D0D8" stroke-width="1.3" />
+      <line x1="0" y1="-6.5" x2="0" y2="-9" stroke="#39D0D8" stroke-width="1.3" />
+      <line x1="4" y1="-6.5" x2="4" y2="-9" stroke="#39D0D8" stroke-width="1.3" />
+      <line x1="-4" y1="6.5" x2="-4" y2="9" stroke="#39D0D8" stroke-width="1.3" />
+      <line x1="0" y1="6.5" x2="0" y2="9" stroke="#39D0D8" stroke-width="1.3" />
+      <line x1="4" y1="6.5" x2="4" y2="9" stroke="#39D0D8" stroke-width="1.3" />
+    </g>
+
+    <g id="rts-ic-ekf">
+      <ellipse cx="0" cy="0" rx="8.5" ry="4.5" transform="rotate(-25 0 0)" fill="none" stroke="#39D0D8" stroke-width="1.5" />
+      <circle cx="0" cy="0" r="2.2" fill="#F0F6FC" />
+      <path d="M-7,6 L7,-6" stroke="#2F81F7" stroke-width="1.4" stroke-dasharray="2,2" />
+    </g>
+
+    <g id="rts-ic-pid">
+      <path d="M-8,3 L-3,3 L-3,-4.5 L2,-4.5 L2,4.5 L8,4.5" fill="none" stroke="#39D0D8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="-3" cy="-4.5" r="1.6" fill="#2F81F7" />
+      <circle cx="2" cy="4.5" r="1.6" fill="#F0F6FC" />
+    </g>
+
+    <g id="rts-ic-pygame">
+      <rect x="-8.5" y="-5.5" width="17" height="11" rx="5.5" fill="#13335E" stroke="#39D0D8" stroke-width="1.5" />
+      <path d="M-4.5,-2 L-4.5,2 M-6.5,0 L-2.5,0" stroke="#F0F6FC" stroke-width="1.5" stroke-linecap="round" />
+      <circle cx="3.2" cy="-1.5" r="1.4" fill="#39D0D8" />
+      <circle cx="5.6" cy="1.2" r="1.4" fill="#2F81F7" />
+    </g>
+
+    <g id="rts-ic-query-opt">
+      <circle cx="-2" cy="-2" r="5.5" fill="none" stroke="#39D0D8" stroke-width="1.7" />
+      <line x1="2.2" y1="2.2" x2="7.8" y2="7.8" stroke="#2F81F7" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M-4.2,-1.5 L-2,-4.2 L0.5,-1.5" fill="none" stroke="#F0F6FC" stroke-width="1.3" stroke-linecap="round" />
+    </g>
+
+    <g id="rts-ic-sensor-fusion">
+      <circle cx="0" cy="0" r="3" fill="#F0F6FC" />
+      <circle cx="-6.5" cy="-5.5" r="2.2" fill="#39D0D8" />
+      <circle cx="6.5" cy="-5.5" r="2.2" fill="#2F81F7" />
+      <circle cx="0" cy="7.5" r="2.2" fill="#7BE3E8" />
+      <line x1="-4.8" y1="-4" x2="-2" y2="-1.6" stroke="#39D0D8" stroke-width="1.4" />
+      <line x1="4.8" y1="-4" x2="2" y2="-1.6" stroke="#2F81F7" stroke-width="1.4" />
+      <line x1="0" y1="5.3" x2="0" y2="3" stroke="#7BE3E8" stroke-width="1.4" />
+    </g>
+	
+	<clipPath id="outerClip">
+      <rect x="1" y="1" width="1198" height="698" rx="18" ry="18" />
+    </clipPath>
+	
+  </defs>
+
+  
+  <style>
+    .rts-title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      fill: #F0F6FC;
+    }
+    .rts-subtitle {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      fill: #39D0D8;
+    }
+    .rts-section-id {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      fill: #39D0D8;
+    }
+    .rts-panel-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      fill: #39D0D8;
+    }
+    .rts-group-title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      fill: #F0F6FC;
+    }
+    .rts-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      fill: #39D0D8;
+    }
+    .rts-skill-name {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      fill: #F0F6FC;
+    }
+    .rts-skill-name-sm {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 10.8px;
+      font-weight: 600;
+      fill: #F0F6FC;
+    }
+
+    /* Left Panel Orbital Group Synchronization (15s loop: 0-5s, 5-10s, 10-15s) */
+    .rts-orb-g1 { animation: rtsOrbG1 15s linear infinite; }
+    .rts-orb-g2 { animation: rtsOrbG2 15s linear infinite; }
+    .rts-orb-g3 { animation: rtsOrbG3 15s linear infinite; }
+
+    @keyframes rtsOrbG1 {
+      0%          { opacity: 1; }
+      29.5%       { opacity: 1; }
+      33.33%      { opacity: 0; }
+      96.5%       { opacity: 0; }
+      100%        { opacity: 1; }
+    }
+    @keyframes rtsOrbG2 {
+      0%, 31%     { opacity: 0; }
+      35.5%, 62.8% { opacity: 1; }
+      66.66%, 100%{ opacity: 0; }
+    }
+    @keyframes rtsOrbG3 {
+      0%, 64.3%   { opacity: 0; }
+      68.8%, 96%  { opacity: 1; }
+      99.8%, 100% { opacity: 0; }
+    }
+
+    /* Right Panel Horizontal Sliding Transitions (about-life.svg inspired) */
+    .rts-slide-1 { animation: rtsSlide1 15s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .rts-slide-2 { animation: rtsSlide2 15s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .rts-slide-3 { animation: rtsSlide3 15s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+
+    @keyframes rtsSlide1 {
+      0%          { transform: translateX(0px); opacity: 1; }
+      29.5%       { transform: translateX(0px); opacity: 1; }
+      34%         { transform: translateX(-110px); opacity: 0; }
+      34.1%, 95.5%{ transform: translateX(110px); opacity: 0; }
+      100%        { transform: translateX(0px); opacity: 1; }
+    }
+    @keyframes rtsSlide2 {
+      0%, 31%     { transform: translateX(110px); opacity: 0; }
+      35.5%       { transform: translateX(0px); opacity: 1; }
+      62.8%       { transform: translateX(0px); opacity: 1; }
+      67.3%       { transform: translateX(-110px); opacity: 0; }
+      67.4%, 100% { transform: translateX(110px); opacity: 0; }
+    }
+    @keyframes rtsSlide3 {
+      0%, 64.3%   { transform: translateX(110px); opacity: 0; }
+      68.8%       { transform: translateX(0px); opacity: 1; }
+      96%         { transform: translateX(0px); opacity: 1; }
+      99.8%       { transform: translateX(-110px); opacity: 0; }
+      100%        { transform: translateX(110px); opacity: 0; }
+    }
+
+    /* Progress Bar Indicators &amp; Counter Sync */
+    .rts-bar-1 { animation: rtsBar1 15s linear infinite; }
+    .rts-bar-2 { animation: rtsBar2 15s linear infinite; }
+    .rts-bar-3 { animation: rtsBar3 15s linear infinite; }
+
+    @keyframes rtsBar1 {
+      0%, 32.8%   { fill: #39D0D8; opacity: 1; }
+      33.5%, 100% { fill: #1C568A; opacity: 0.45; }
+    }
+    @keyframes rtsBar2 {
+      0%, 33.2%   { fill: #1C568A; opacity: 0.45; }
+      33.5%, 66.2%{ fill: #39D0D8; opacity: 1; }
+      66.8%, 100% { fill: #1C568A; opacity: 0.45; }
+    }
+    @keyframes rtsBar3 {
+      0%, 66.5%   { fill: #1C568A; opacity: 0.45; }
+      66.8%, 99.5%{ fill: #39D0D8; opacity: 1; }
+      100%        { fill: #1C568A; opacity: 0.45; }
+    }
+
+    .rts-cnt-1 { animation: rtsCnt1 15s linear infinite; }
+    .rts-cnt-2 { animation: rtsCnt2 15s linear infinite; }
+    .rts-cnt-3 { animation: rtsCnt3 15s linear infinite; }
+
+    @keyframes rtsCnt1 {
+      0%, 32.8%   { opacity: 1; }
+      33.4%, 100% { opacity: 0; }
+    }
+    @keyframes rtsCnt2 {
+      0%, 33.2%   { opacity: 0; }
+      33.5%, 66.2%{ opacity: 1; }
+      66.7%, 100% { opacity: 0; }
+    }
+    @keyframes rtsCnt3 {
+      0%, 66.5%   { opacity: 0; }
+      66.8%, 99.6%{ opacity: 1; }
+      100%        { opacity: 0; }
+    }
+
+    /* Reduced Motion Support: Static fallback displaying all 27 skills cleanly */
+    @media (prefers-reduced-motion: reduce) {
+      .rts-orb-g1, .rts-orb-g2, .rts-orb-g3,
+      .rts-slide-1, .rts-slide-2, .rts-slide-3,
+      .rts-bar-1, .rts-bar-2, .rts-bar-3,
+      .rts-cnt-1, .rts-cnt-2, .rts-cnt-3 {
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+      animateMotion {
+        display: none;
+      }
+    }
+  </style>
+
+ <g clip-path="url(#outerClip)">
+  <rect x="0" y="0" width="1200" height="700" fill="url(#rts-bg-grad)" />
+  <rect x="0" y="0" width="1200" height="700" fill="url(#rts-circuit-pattern)" />
+  <rect x="14" y="14" width="1172" height="672" rx="20" fill="none" stroke="#1C568A" stroke-width="1" stroke-opacity="0.45" />
+  <rect x="0" y="0" width="1200" height="3" fill="url(#accentGrad)" />
+
+  
+  <g id="rts-header">
+	<rect x="38" y="35" width="5" height="5" rx="1.2" fill="#39D0D8" />
+    <text x="48" y="42" class="rts-section-id" font-size="10.5">TOOLS I WORK WITH</text>
+    <text x="38" y="76" class="rts-title" font-size="29">Technical Skills</text>
+	<rect x="38" y="89" width="60" height="3" rx="1.5" fill="url(#accentGrad)" filter="url(#neonGlow)" />
+    <rect x="106" y="89" width="12" height="3" rx="1.5" fill="#2F81F7" opacity="0.6" />
+    
+
+    
+    <path d="M 935 44 L 1118 44 L 1136 62 L 1162 62" fill="none" stroke="#1C568A" stroke-width="1.2" />
+    <circle cx="935" cy="44" r="3" fill="#2F81F7" />
+    <circle cx="1162" cy="62" r="3" fill="#39D0D8" />
+
+    <line x1="36" y1="106" x2="1164" y2="106" stroke="url(#rts-header-rule)" stroke-width="1.2" />
+  </g>
+
+  
+  
+  <g id="rts-left-panel" filter="url(#rts-panel-shadow)">
+    <rect x="36" y="116" width="416" height="548" rx="16" fill="url(#rts-panel-grad)" stroke="#1C568A" stroke-width="1.2" />
+    <line x1="56" y1="116.5" x2="215" y2="116.5" stroke="#39D0D8" stroke-width="1.5" stroke-opacity="0.85" />
+
+    <text x="58" y="142" class="rts-panel-label">SKILLS ORBITAL SYSTEM</text>
+    <circle cx="426" cy="138" r="4" fill="#39D0D8" filter="url(#rts-glow-node)" />
+
+    <g clip-path="url(#rts-left-clip)">
+      
+      <circle cx="244" cy="390" r="66" fill="url(#rts-nucleus-glow)" />
+      <circle cx="244" cy="390" r="14" fill="#0F3463" stroke="#39D0D8" stroke-width="1.6" filter="url(#rts-glow-node)" />
+      <circle cx="244" cy="390" r="5.5" fill="#F0F6FC" />
+
+      
+      <g transform="translate(244, 390) rotate(0)">
+        <use href="#rts-base-ellipse" stroke="#39D0D8" stroke-width="1.4" stroke-opacity="0.68" filter="url(#rts-glow-orbit)" />
+      </g>
+      <g transform="translate(244, 390) rotate(60)">
+        <use href="#rts-base-ellipse" stroke="#2F81F7" stroke-width="1.4" stroke-opacity="0.68" filter="url(#rts-glow-orbit)" />
+      </g>
+      <g transform="translate(244, 390) rotate(120)">
+        <use href="#rts-base-ellipse" stroke="#7BE3E8" stroke-width="1.35" stroke-opacity="0.58" filter="url(#rts-glow-orbit)" />
+      </g>
+
+      
+      <g class="rts-orb-g1">
+        
+        <g transform="translate(244, 390) rotate(0)">
+          <g>
+            <animateMotion dur="14s" repeatCount="indefinite" begin="0s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(0)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-cyan)" stroke="#39D0D8" stroke-width="1.6" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-python" />
+            </g>
+          </g>
+          <g>
+            <animateMotion dur="14s" repeatCount="indefinite" begin="-4.667s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(0)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-cyan)" stroke="#39D0D8" stroke-width="1.6" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-sql" />
+            </g>
+          </g>
+          <g>
+            <animateMotion dur="14s" repeatCount="indefinite" begin="-9.333s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(0)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-cyan)" stroke="#39D0D8" stroke-width="1.6" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-cpp" />
+            </g>
+          </g>
+        </g>
+
+        
+        <g transform="translate(244, 390) rotate(60)">
+          <g>
+            <animateMotion dur="19s" repeatCount="indefinite" begin="-2.1s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(-60)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-blue)" stroke="#2F81F7" stroke-width="1.6" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-html" />
+            </g>
+          </g>
+          <g>
+            <animateMotion dur="19s" repeatCount="indefinite" begin="-8.433s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(-60)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-blue)" stroke="#2F81F7" stroke-width="1.6" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-css" />
+            </g>
+          </g>
+          <g>
+            <animateMotion dur="19s" repeatCount="indefinite" begin="-14.767s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(-60)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-blue)" stroke="#2F81F7" stroke-width="1.6" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-js" />
+            </g>
+          </g>
+        </g>
+
+        
+        <g transform="translate(244, 390) rotate(120)">
+          <g>
+            <animateMotion dur="24s" repeatCount="indefinite" begin="-4.5s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(-120)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-teal)" stroke="#7BE3E8" stroke-width="1.5" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-git" />
+            </g>
+          </g>
+          <g>
+            <animateMotion dur="24s" repeatCount="indefinite" begin="-12.5s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(-120)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-teal)" stroke="#7BE3E8" stroke-width="1.5" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-github" />
+            </g>
+          </g>
+          <g>
+            <animateMotion dur="24s" repeatCount="indefinite" begin="-20.5s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(-120)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-teal)" stroke="#7BE3E8" stroke-width="1.5" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-mysql" />
+            </g>
+          </g>
+        </g>
+      </g>
+
+      
+      <g class="rts-orb-g2" opacity="0">
+        
+        <g transform="translate(244, 390) rotate(0)">
+          <g>
+            <animateMotion dur="14s" repeatCount="indefinite" begin="0s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(0)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-cyan)" stroke="#39D0D8" stroke-width="1.6" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-postgresql" />
+            </g>
+          </g>
+          <g>
+            <animateMotion dur="14s" repeatCount="indefinite" begin="-4.667s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(0)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-cyan)" stroke="#39D0D8" stroke-width="1.6" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-powerbi" />
+            </g>
+          </g>
+          <g>
+            <animateMotion dur="14s" repeatCount="indefinite" begin="-9.333s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(0)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-cyan)" stroke="#39D0D8" stroke-width="1.6" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-tableau" />
+            </g>
+          </g>
+        </g>
+
+        
+        <g transform="translate(244, 390) rotate(60)">
+          <g>
+            <animateMotion dur="19s" repeatCount="indefinite" begin="-2.1s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(-60)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-blue)" stroke="#2F81F7" stroke-width="1.6" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-excel" />
+            </g>
+          </g>
+          <g>
+            <animateMotion dur="19s" repeatCount="indefinite" begin="-8.433s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(-60)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-blue)" stroke="#2F81F7" stroke-width="1.6" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-pandas" />
+            </g>
+          </g>
+          <g>
+            <animateMotion dur="19s" repeatCount="indefinite" begin="-14.767s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(-60)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-blue)" stroke="#2F81F7" stroke-width="1.6" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-numpy" />
+            </g>
+          </g>
+        </g>
+
+        
+        <g transform="translate(244, 390) rotate(120)">
+          <g>
+            <animateMotion dur="24s" repeatCount="indefinite" begin="-4.5s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(-120)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-teal)" stroke="#7BE3E8" stroke-width="1.5" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-matplotlib" />
+            </g>
+          </g>
+          <g>
+            <animateMotion dur="24s" repeatCount="indefinite" begin="-12.5s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(-120)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-teal)" stroke="#7BE3E8" stroke-width="1.5" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-seaborn" />
+            </g>
+          </g>
+          <g>
+            <animateMotion dur="24s" repeatCount="indefinite" begin="-20.5s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(-120)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-teal)" stroke="#7BE3E8" stroke-width="1.5" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-jupyter" />
+            </g>
+          </g>
+        </g>
+      </g>
+
+      
+      <g class="rts-orb-g3" opacity="0">
+        
+        <g transform="translate(244, 390) rotate(0)">
+          <g>
+            <animateMotion dur="14s" repeatCount="indefinite" begin="0s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(0)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-cyan)" stroke="#39D0D8" stroke-width="1.6" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-eda" />
+            </g>
+          </g>
+          <g>
+            <animateMotion dur="14s" repeatCount="indefinite" begin="-4.667s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(0)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-cyan)" stroke="#39D0D8" stroke-width="1.6" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-etl" />
+            </g>
+          </g>
+          <g>
+            <animateMotion dur="14s" repeatCount="indefinite" begin="-9.333s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(0)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-cyan)" stroke="#39D0D8" stroke-width="1.6" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-rpi" />
+            </g>
+          </g>
+        </g>
+
+        
+        <g transform="translate(244, 390) rotate(60)">
+          <g>
+            <animateMotion dur="19s" repeatCount="indefinite" begin="-2.1s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(-60)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-blue)" stroke="#2F81F7" stroke-width="1.6" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-esp32" />
+            </g>
+          </g>
+          <g>
+            <animateMotion dur="19s" repeatCount="indefinite" begin="-8.433s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(-60)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-blue)" stroke="#2F81F7" stroke-width="1.6" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-ekf" />
+            </g>
+          </g>
+          <g>
+            <animateMotion dur="19s" repeatCount="indefinite" begin="-14.767s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(-60)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-blue)" stroke="#2F81F7" stroke-width="1.6" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-pid" />
+            </g>
+          </g>
+        </g>
+
+        
+        <g transform="translate(244, 390) rotate(120)">
+          <g>
+            <animateMotion dur="24s" repeatCount="indefinite" begin="-4.5s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(-120)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-teal)" stroke="#7BE3E8" stroke-width="1.5" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-pygame" />
+            </g>
+          </g>
+          <g>
+            <animateMotion dur="24s" repeatCount="indefinite" begin="-12.5s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(-120)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-teal)" stroke="#7BE3E8" stroke-width="1.5" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-query-opt" />
+            </g>
+          </g>
+          <g>
+            <animateMotion dur="24s" repeatCount="indefinite" begin="-20.5s" rotate="auto">
+              <mpath href="#rts-base-ellipse" />
+            </animateMotion>
+            <g transform="rotate(-120)">
+              <circle cx="0" cy="0" r="18.5" fill="url(#rts-node-teal)" stroke="#7BE3E8" stroke-width="1.5" filter="url(#rts-glow-node)" />
+              <use href="#rts-ic-sensor-fusion" />
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    
+    <line x1="56" y1="622" x2="432" y2="622" stroke="#1C568A" stroke-width="0.8" stroke-opacity="0.6" />
+    <text x="60" y="644" font-family="ui-monospace, monospace" font-size="11" fill="#B7C7DA">A growing toolkit for Analysis, Visualization, and Development.</text>
+  </g>
+
+  
+  <g id="rts-right-panel" filter="url(#rts-panel-shadow)">
+    <rect x="468" y="116" width="696" height="548" rx="16" fill="url(#rts-panel-grad)" stroke="#1C568A" stroke-width="1.2" />
+    <line x1="490" y1="116.5" x2="660" y2="116.5" stroke="#2F81F7" stroke-width="1.5" stroke-opacity="0.85" />
+
+    
+    <g id="rts-indicators">
+      <text x="488" y="146" class="rts-counter rts-cnt-1">Programming &amp; Development</text>
+      <text x="488" y="146" class="rts-counter rts-cnt-2" opacity="0">Data Analytics &amp; Visualization</text>
+      <text x="488" y="146" class="rts-counter rts-cnt-3" opacity="0">Engineering &amp; Intelligent Systems</text>
+
+      <rect x="1096" y="138" width="16" height="6" rx="3" class="rts-bar-1" />
+      <rect x="1118" y="138" width="16" height="6" rx="3" class="rts-bar-2" />
+      <rect x="1140" y="138" width="16" height="6" rx="3" class="rts-bar-3" />
+    </g>
+
+    <line x1="488" y1="162" x2="1144" y2="162" stroke="#1C568A" stroke-width="0.9" stroke-opacity="0.65" />
+
+    <g clip-path="url(#rts-right-slide-clip)">
+
+      
+      <g class="rts-slide-1">
+        <text x="490" y="146" class="rts-group-title">GROUP 01 — Programming &amp; Development</text>
+
+        <g transform="translate(490, 178)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="48" r="24" fill="#0B2242" stroke="#39D0D8" stroke-width="1.3" />
+          <g transform="translate(106, 48) scale(1.25)"><use href="#rts-ic-python" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">Python</text>
+        </g>
+
+        <g transform="translate(714, 178)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="48" r="24" fill="#0B2242" stroke="#39D0D8" stroke-width="1.3" />
+          <g transform="translate(106, 48) scale(1.25)"><use href="#rts-ic-sql" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">SQL</text>
+        </g>
+
+        <g transform="translate(938, 178)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="48" r="24" fill="#0B2242" stroke="#39D0D8" stroke-width="1.3" />
+          <g transform="translate(106, 48) scale(1.25)"><use href="#rts-ic-cpp" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">C++</text>
+        </g>
+
+        <g transform="translate(490, 318)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="48" r="24" fill="#0B2242" stroke="#2F81F7" stroke-width="1.3" />
+          <g transform="translate(106, 48) scale(1.25)"><use href="#rts-ic-html" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">HTML</text>
+        </g>
+
+        <g transform="translate(714, 318)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="48" r="24" fill="#0B2242" stroke="#2F81F7" stroke-width="1.3" />
+          <g transform="translate(106, 48) scale(1.25)"><use href="#rts-ic-css" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">CSS</text>
+        </g>
+
+        <g transform="translate(938, 318)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="48" r="24" fill="#0B2242" stroke="#2F81F7" stroke-width="1.3" />
+          <g transform="translate(106, 48) scale(1.25)"><use href="#rts-ic-js" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">JavaScript</text>
+        </g>
+
+        <g transform="translate(490, 458)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="48" r="24" fill="#0B2242" stroke="#7BE3E8" stroke-width="1.3" />
+          <g transform="translate(106, 48) scale(1.25)"><use href="#rts-ic-git" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">Git</text>
+        </g>
+
+        <g transform="translate(714, 458)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="48" r="24" fill="#0B2242" stroke="#7BE3E8" stroke-width="1.3" />
+          <g transform="translate(106, 48) scale(1.25)"><use href="#rts-ic-github" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">GitHub</text>
+        </g>
+
+        <g transform="translate(938, 458)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="48" r="24" fill="#0B2242" stroke="#7BE3E8" stroke-width="1.3" />
+          <g transform="translate(106, 48) scale(1.25)"><use href="#rts-ic-mysql" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">MySQL</text>
+        </g>
+      </g>
+
+      
+      <g class="rts-slide-2" opacity="0">
+        <text x="490" y="146" class="rts-group-title">GROUP 02 — Data Analytics &amp; Visualization</text>
+
+        <g transform="translate(490, 178)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="48" r="24" fill="#0B2242" stroke="#39D0D8" stroke-width="1.3" />
+          <g transform="translate(106, 48) scale(1.25)"><use href="#rts-ic-postgresql" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">PostgreSQL</text>
+        </g>
+
+        <g transform="translate(714, 178)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="48" r="24" fill="#0B2242" stroke="#39D0D8" stroke-width="1.3" />
+          <g transform="translate(106, 48) scale(1.25)"><use href="#rts-ic-powerbi" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">Power BI</text>
+        </g>
+
+        <g transform="translate(938, 178)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="48" r="24" fill="#0B2242" stroke="#39D0D8" stroke-width="1.3" />
+          <g transform="translate(106, 48) scale(1.25)"><use href="#rts-ic-tableau" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">Tableau</text>
+        </g>
+
+        <g transform="translate(490, 318)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="48" r="24" fill="#0B2242" stroke="#2F81F7" stroke-width="1.3" />
+          <g transform="translate(106, 48) scale(1.25)"><use href="#rts-ic-excel" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">Excel</text>
+        </g>
+
+        <g transform="translate(714, 318)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="48" r="24" fill="#0B2242" stroke="#2F81F7" stroke-width="1.3" />
+          <g transform="translate(106, 48) scale(1.25)"><use href="#rts-ic-pandas" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">Pandas</text>
+        </g>
+
+        <g transform="translate(938, 318)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="48" r="24" fill="#0B2242" stroke="#2F81F7" stroke-width="1.3" />
+          <g transform="translate(106, 48) scale(1.25)"><use href="#rts-ic-numpy" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">NumPy</text>
+        </g>
+
+        <g transform="translate(490, 458)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="48" r="24" fill="#0B2242" stroke="#7BE3E8" stroke-width="1.3" />
+          <g transform="translate(106, 48) scale(1.25)"><use href="#rts-ic-matplotlib" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">Matplotlib</text>
+        </g>
+
+        <g transform="translate(714, 458)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="48" r="24" fill="#0B2242" stroke="#7BE3E8" stroke-width="1.3" />
+          <g transform="translate(106, 48) scale(1.25)"><use href="#rts-ic-seaborn" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">Seaborn</text>
+        </g>
+
+        <g transform="translate(938, 458)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="48" r="24" fill="#0B2242" stroke="#7BE3E8" stroke-width="1.3" />
+          <g transform="translate(106, 48) scale(1.25)"><use href="#rts-ic-jupyter" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">Jupyter Notebook</text>
+        </g>
+      </g>
+
+      
+      <g class="rts-slide-3" opacity="0">
+        <text x="490" y="146" class="rts-group-title">GROUP 03 — Engineering &amp; Intelligent Systems</text>
+
+        <g transform="translate(490, 178)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="46" r="23" fill="#0B2242" stroke="#39D0D8" stroke-width="1.3" />
+          <g transform="translate(106, 46) scale(1.22)"><use href="#rts-ic-eda" /></g>
+          <text x="106" y="96" text-anchor="middle" class="rts-skill-name-sm">Exploratory Data Analysis (EDA)</text>
+        </g>
+
+        <g transform="translate(714, 178)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="46" r="23" fill="#0B2242" stroke="#39D0D8" stroke-width="1.3" />
+          <g transform="translate(106, 46) scale(1.22)"><use href="#rts-ic-etl" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">ETL Pipelines</text>
+        </g>
+
+        <g transform="translate(938, 178)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="46" r="23" fill="#0B2242" stroke="#39D0D8" stroke-width="1.3" />
+          <g transform="translate(106, 46) scale(1.22)"><use href="#rts-ic-rpi" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">Raspberry Pi</text>
+        </g>
+
+        <g transform="translate(490, 318)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="46" r="23" fill="#0B2242" stroke="#2F81F7" stroke-width="1.3" />
+          <g transform="translate(106, 46) scale(1.22)"><use href="#rts-ic-esp32" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">ESP32</text>
+        </g>
+
+        <g transform="translate(714, 318)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="46" r="23" fill="#0B2242" stroke="#2F81F7" stroke-width="1.3" />
+          <g transform="translate(106, 46) scale(1.22)"><use href="#rts-ic-ekf" /></g>
+          <text x="106" y="96" text-anchor="middle" class="rts-skill-name-sm">Extended Kalman Filter (EKF)</text>
+        </g>
+
+        <g transform="translate(938, 318)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="46" r="23" fill="#0B2242" stroke="#2F81F7" stroke-width="1.3" />
+          <g transform="translate(106, 46) scale(1.22)"><use href="#rts-ic-pid" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">PID Control</text>
+        </g>
+
+        <g transform="translate(490, 458)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="46" r="23" fill="#0B2242" stroke="#7BE3E8" stroke-width="1.3" />
+          <g transform="translate(106, 46) scale(1.22)"><use href="#rts-ic-pygame" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">Pygame</text>
+        </g>
+
+        <g transform="translate(714, 458)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="46" r="23" fill="#0B2242" stroke="#7BE3E8" stroke-width="1.3" />
+          <g transform="translate(106, 46) scale(1.22)"><use href="#rts-ic-query-opt" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">Query Optimization</text>
+        </g>
+
+        <g transform="translate(938, 458)">
+          <rect width="212" height="126" rx="12" fill="url(#rts-card-grad)" stroke="#1C568A" stroke-width="1.1" />
+          <circle cx="106" cy="46" r="23" fill="#0B2242" stroke="#7BE3E8" stroke-width="1.3" />
+          <g transform="translate(106, 46) scale(1.22)"><use href="#rts-ic-sensor-fusion" /></g>
+          <text x="106" y="98" text-anchor="middle" class="rts-skill-name">Sensor Fusion</text>
+        </g>
+      </g>
+
+    </g>
+
+    
+    <line x1="488" y1="622" x2="1144" y2="622" stroke="#1C568A" stroke-width="0.8" stroke-opacity="0.6" />
+    <text x="620" y="644" font-family="ui-monospace, monospace" font-size="12" fill="#B7C7DA">BUILDING SKILLS THROUGH HANDS-ON PROJECTS &amp; CONTINUOUS LEARNING</text>
+    
+  </g>
+  </g>
+</svg>

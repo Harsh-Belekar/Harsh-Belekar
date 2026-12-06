@@ -1,0 +1,886 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="100%" height="100%" style="max-width: 1200px; font-family: -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <style>
+      .anim-label-reveal {
+        opacity: 0;
+        animation: fadeInOnly 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+      }
+
+      .anim-heading-reveal {
+        opacity: 0;
+        animation: riseFadeIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
+      }
+
+      .anim-underline-main {
+        transform-box: fill-box;
+        transform-origin: left center;
+        transform: scaleX(0);
+        opacity: 0;
+        animation: underlineExpandMain 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards,
+                   underlineSweepGlow 5.5s ease-in-out 1.3s infinite;
+      }
+
+      .anim-underline-sub-1 {
+        transform-box: fill-box;
+        transform-origin: left center;
+        transform: scaleX(0);
+        opacity: 0;
+        animation: underlineExpandSub 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.56s forwards,
+                   decoPulseSlow 4.8s ease-in-out 1.4s infinite;
+      }
+
+      .anim-underline-sub-2 {
+        transform-box: fill-box;
+        transform-origin: left center;
+        transform: scaleX(0);
+        opacity: 0;
+        animation: underlineExpandSub 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.68s forwards,
+                   decoPulseSlow 4.8s ease-in-out 1.8s infinite;
+      }
+
+      .anim-intro-line {
+        opacity: 0;
+        animation: introLineRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .anim-intro-l1 { animation-delay: 0.45s; }
+      .anim-intro-l2 { animation-delay: 0.57s; }
+      .anim-intro-l3 { animation-delay: 0.69s; }
+      .anim-intro-l4 { animation-delay: 0.81s; }
+      .anim-intro-l5 { animation-delay: 0.93s; }
+
+      .tech-glow {
+        animation: cyanKeywordGlow 6.4s ease-in-out infinite;
+      }
+      .tech-glow-1 { animation-delay: 1.5s; }
+      .tech-glow-2 { animation-delay: 2.3s; }
+      .tech-glow-3 { animation-delay: 3.1s; }
+      .tech-glow-4 { animation-delay: 3.9s; }
+      .tech-glow-5 { animation-delay: 4.7s; }
+      .tech-glow-6 { animation-delay: 5.5s; }
+
+      .anim-pill-wrap {
+        opacity: 0;
+        animation: pillEntrance 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1.02s forwards;
+      }
+
+      .anim-pill-box {
+        animation: pillBorderPulse 4.6s ease-in-out 1.8s infinite;
+      }
+
+      .anim-star-spin {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: starRotateGlow 9s linear infinite;
+      }
+
+      .anim-graph-line {
+        stroke-dasharray: 110;
+        stroke-dashoffset: 110;
+        animation: graphDrawLoop 5.2s cubic-bezier(0.37, 0, 0.63, 1) 1.15s infinite;
+      }
+
+      .anim-graph-dot {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: graphNodePulse 5.2s ease-in-out 1.15s infinite;
+      }
+
+      .anim-edu-card {
+        opacity: 0;
+        animation: cardEntranceUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards,
+                   eduBorderGlow 6.5s ease-in-out 1.5s infinite;
+      }
+
+      .anim-grad-cap {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: capFloatGentle 4.2s ease-in-out 1.2s infinite;
+      }
+
+      .anim-cgpa-badge {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: cgpaSpotlightPulse 3.8s ease-in-out 1.3s infinite;
+      }
+
+      .anim-edu-item {
+        opacity: 0;
+        animation: eduDetailSlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .anim-edu-item-1 { animation-delay: 0.88s; }
+      .anim-edu-item-2 { animation-delay: 1.04s; }
+      .anim-edu-item-3 { animation-delay: 1.20s; }
+
+      .anim-edu-bullet {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: bulletIlluminate 5.4s ease-in-out infinite;
+      }
+      .anim-edu-bullet-1 { animation-delay: 1.5s; }
+      .anim-edu-bullet-2 { animation-delay: 2.1s; }
+      .anim-edu-bullet-3 { animation-delay: 2.7s; }
+
+      .anim-mini-bar {
+        transform-box: fill-box;
+        transform-origin: bottom center;
+        animation: miniBarCycle 4.8s ease-in-out infinite;
+      }
+      .anim-mini-bar-1 { animation-delay: 1.4s; }
+      .anim-mini-bar-2 { animation-delay: 1.65s; }
+      .anim-mini-bar-3 { animation-delay: 1.9s; }
+      .anim-mini-bar-4 { animation-delay: 2.15s; }
+
+      .anim-circuit-path {
+        animation: circuitPathPulse 4.5s ease-in-out infinite;
+      }
+      .anim-circuit-path-a { animation-delay: 1.4s; }
+      .anim-circuit-path-b { animation-delay: 1.85s; }
+      .anim-circuit-path-c { animation-delay: 2.3s; }
+      .anim-circuit-path-d { animation-delay: 2.75s; }
+
+      .anim-circuit-node {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: circuitNodeSeq 4.5s ease-in-out infinite;
+      }
+      .anim-circuit-node-1 { animation-delay: 1.5s; }
+      .anim-circuit-node-2 { animation-delay: 1.95s; }
+      .anim-circuit-node-3 { animation-delay: 2.4s; }
+      .anim-circuit-node-4 { animation-delay: 2.85s; }
+      .anim-circuit-node-5 { animation-delay: 3.3s; }
+
+      .anim-tech-card-left {
+        opacity: 0;
+        animation: techCardEnterLeft 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards,
+                   techFloatLeft 5.6s ease-in-out 1.75s infinite;
+      }
+
+      .anim-tech-card-right {
+        opacity: 0;
+        animation: techCardEnterRight 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.0s forwards,
+                   techFloatRight 6.4s ease-in-out 1.95s infinite;
+      }
+
+      .anim-top-accent-left {
+        animation: topAccentSweep 5.8s ease-in-out 2.0s infinite;
+      }
+
+      .anim-top-accent-right {
+        animation: topAccentSweep 6.6s ease-in-out 2.9s infinite;
+      }
+
+      .anim-bottom-word {
+        animation: bottomWordGlow 6.5s ease-in-out infinite;
+      }
+      .anim-bw-1 { animation-delay: 1.6s; }
+      .anim-bw-2 { animation-delay: 2.4s; }
+      .anim-bw-3 { animation-delay: 3.2s; }
+      .anim-bw-4 { animation-delay: 4.0s; }
+      .anim-bw-5 { animation-delay: 4.8s; }
+
+      @keyframes fadeInOnly {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      @keyframes riseFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes underlineExpandMain {
+        0% {
+          opacity: 0;
+          transform: scaleX(0);
+        }
+        20% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 1;
+          transform: scaleX(1);
+        }
+      }
+
+      @keyframes underlineExpandSub {
+        0% {
+          opacity: 0;
+          transform: scaleX(0);
+        }
+        100% {
+          opacity: 1;
+          transform: scaleX(1);
+        }
+      }
+
+      @keyframes underlineSweepGlow {
+        0%, 68%, 100% {
+          opacity: 1;
+          filter: url(#neonGlow) brightness(1);
+        }
+        78% {
+          opacity: 1;
+          filter: url(#neonGlow) brightness(1.38) drop-shadow(0 0 6px rgba(57, 208, 216, 0.75));
+        }
+        88% {
+          opacity: 0.92;
+          filter: url(#neonGlow) brightness(1.05);
+        }
+      }
+
+      @keyframes decoPulseSlow {
+        0%, 70%, 100% {
+          opacity: 0.5;
+        }
+        82% {
+          opacity: 0.95;
+        }
+      }
+
+      @keyframes introLineRise {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes cyanKeywordGlow {
+        0%, 76%, 100% {
+          fill: #F0F6FC;
+          filter: none;
+        }
+        83% {
+          fill: #5CE6EE;
+          filter: drop-shadow(0 0 6px rgba(57, 208, 216, 0.85));
+        }
+        90% {
+          fill: #F0F6FC;
+          filter: none;
+        }
+      }
+
+      @keyframes pillEntrance {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes pillBorderPulse {
+        0%, 65%, 100% {
+          stroke: #1C568A;
+          filter: none;
+        }
+        78% {
+          stroke: #39D0D8;
+          filter: drop-shadow(0 0 6px rgba(57, 208, 216, 0.45));
+        }
+      }
+
+      @keyframes starRotateGlow {
+        0% {
+          transform: rotate(0deg);
+          filter: drop-shadow(0 0 2px rgba(57, 208, 216, 0.35));
+        }
+        50% {
+          transform: rotate(180deg);
+          filter: drop-shadow(0 0 6px rgba(57, 208, 216, 0.75));
+        }
+        100% {
+          transform: rotate(360deg);
+          filter: drop-shadow(0 0 2px rgba(57, 208, 216, 0.35));
+        }
+      }
+
+      @keyframes graphDrawLoop {
+        0% {
+          stroke-dashoffset: 110;
+          opacity: 0.35;
+        }
+        42% {
+          stroke-dashoffset: 0;
+          opacity: 1;
+        }
+        82% {
+          stroke-dashoffset: 0;
+          opacity: 1;
+        }
+        94% {
+          stroke-dashoffset: 0;
+          opacity: 0.25;
+        }
+        100% {
+          stroke-dashoffset: 110;
+          opacity: 0.35;
+        }
+      }
+
+      @keyframes graphNodePulse {
+        0%, 40% {
+          transform: scale(0.8);
+          opacity: 0.35;
+          filter: none;
+        }
+        52% {
+          transform: scale(1.45);
+          opacity: 1;
+          filter: drop-shadow(0 0 5px rgba(57, 208, 216, 0.9));
+        }
+        66% {
+          transform: scale(1);
+          opacity: 1;
+          filter: drop-shadow(0 0 3px rgba(57, 208, 216, 0.55));
+        }
+        82% {
+          transform: scale(1.2);
+          opacity: 1;
+          filter: drop-shadow(0 0 4px rgba(57, 208, 216, 0.7));
+        }
+        100% {
+          transform: scale(0.8);
+          opacity: 0.35;
+          filter: none;
+        }
+      }
+
+      @keyframes cardEntranceUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes eduBorderGlow {
+        0%, 72%, 100% {
+          filter: url(#cardShadow);
+        }
+        82% {
+          filter: url(#cardShadow) drop-shadow(0 0 8px rgba(57, 208, 216, 0.35));
+        }
+      }
+
+      @keyframes capFloatGentle {
+        0%, 100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-2.5px);
+        }
+      }
+
+      @keyframes cgpaSpotlightPulse {
+        0%, 60%, 100% {
+          fill: #39D0D8;
+          transform: scale(1);
+          filter: drop-shadow(0 0 2px rgba(57, 208, 216, 0.25));
+        }
+        75% {
+          fill: #64EEF6;
+          transform: scale(1.06);
+          filter: drop-shadow(0 0 8px rgba(57, 208, 216, 0.8));
+        }
+      }
+
+      @keyframes eduDetailSlideIn {
+        from {
+          opacity: 0;
+          transform: translateX(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes bulletIlluminate {
+        0%, 68%, 100% {
+          transform: scale(1);
+          opacity: 0.85;
+          filter: none;
+        }
+        78% {
+          transform: scale(1.45);
+          opacity: 1;
+          filter: drop-shadow(0 0 5px rgba(57, 208, 216, 0.9));
+        }
+        88% {
+          transform: scale(1);
+          opacity: 0.9;
+          filter: none;
+        }
+      }
+
+      @keyframes miniBarCycle {
+        0%, 100% {
+          transform: scaleY(1);
+          opacity: 0.85;
+        }
+        25% {
+          transform: scaleY(1.22);
+          opacity: 1;
+          filter: drop-shadow(0 0 4px rgba(57, 208, 216, 0.55));
+        }
+        45% {
+          transform: scaleY(0.92);
+          opacity: 0.8;
+        }
+        62% {
+          transform: scaleY(1.1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes circuitPathPulse {
+        0%, 65%, 100% {
+          opacity: 0.75;
+          filter: none;
+        }
+        78% {
+          opacity: 1;
+          filter: drop-shadow(0 0 4px rgba(57, 208, 216, 0.8));
+        }
+      }
+
+      @keyframes circuitNodeSeq {
+        0%, 62%, 100% {
+          transform: scale(1);
+          opacity: 0.8;
+          filter: none;
+        }
+        74% {
+          transform: scale(1.45);
+          opacity: 1;
+          filter: drop-shadow(0 0 5px rgba(57, 208, 216, 0.95));
+        }
+        85% {
+          transform: scale(1);
+          opacity: 0.85;
+          filter: none;
+        }
+      }
+
+      @keyframes techCardEnterLeft {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0px);
+        }
+      }
+
+      @keyframes techCardEnterRight {
+        from {
+          opacity: 0;
+          transform: translate(261px, 14px);
+        }
+        to {
+          opacity: 1;
+          transform: translate(261px, 0px);
+        }
+      }
+
+      @keyframes techFloatLeft {
+        0%, 100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-3px);
+        }
+      }
+
+      @keyframes techFloatRight {
+        0%, 100% {
+          transform: translate(261px, 0px);
+        }
+        50% {
+          transform: translate(261px, -2.5px);
+        }
+      }
+
+      @keyframes topAccentSweep {
+        0%, 70%, 100% {
+          opacity: 0.85;
+          filter: none;
+        }
+        82% {
+          opacity: 1;
+          filter: brightness(1.35) drop-shadow(0 0 6px rgba(57, 208, 216, 0.75));
+        }
+      }
+
+      @keyframes bottomWordGlow {
+        0%, 74%, 100% {
+          fill: #B7C7DA;
+          filter: none;
+        }
+        82% {
+          fill: #5CE6EE;
+          filter: drop-shadow(0 0 6px rgba(57, 208, 216, 0.85));
+        }
+        90% {
+          fill: #B7C7DA;
+          filter: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .anim-label-reveal,
+        .anim-heading-reveal,
+        .anim-underline-main,
+        .anim-underline-sub-1,
+        .anim-underline-sub-2,
+        .anim-intro-line,
+        .tech-glow,
+        .anim-pill-wrap,
+        .anim-pill-box,
+        .anim-star-spin,
+        .anim-graph-line,
+        .anim-graph-dot,
+        .anim-edu-card,
+        .anim-grad-cap,
+        .anim-cgpa-badge,
+        .anim-edu-item,
+        .anim-edu-bullet,
+        .anim-mini-bar,
+        .anim-circuit-path,
+        .anim-circuit-node,
+        .anim-tech-card-left,
+        .anim-tech-card-right,
+        .anim-top-accent-left,
+        .anim-top-accent-right,
+        .anim-bottom-word {
+          animation: none !important;
+          opacity: 1 !important;
+          stroke-dashoffset: 0 !important;
+          filter: none !important;
+        }
+        .anim-underline-main,
+        .anim-underline-sub-1,
+        .anim-underline-sub-2 {
+          transform: scaleX(1) !important;
+        }
+        .anim-tech-card-right,
+        .techFloatRight {
+          transform: translate(261px, 0px) !important;
+        }
+      }
+    </style>
+
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07152D" />
+      <stop offset="55%" stop-color="#0A2140" />
+      <stop offset="100%" stop-color="#061226" />
+    </linearGradient>
+
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#12305A" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#0D2342" stop-opacity="0.96" />
+    </linearGradient>
+
+    <linearGradient id="pillGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2F81F7" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#39D0D8" stop-opacity="0.12" />
+    </linearGradient>
+
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2F81F7" />
+      <stop offset="100%" stop-color="#39D0D8" />
+    </linearGradient>
+
+    <linearGradient id="accentVertGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#39D0D8" />
+      <stop offset="100%" stop-color="#2F81F7" />
+    </linearGradient>
+
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#39D0D8" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#1C568A" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#2F81F7" stop-opacity="0.55" />
+    </linearGradient>
+
+    <radialGradient id="cyanGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#39D0D8" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#39D0D8" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="blueGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2F81F7" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#2F81F7" stop-opacity="0" />
+    </radialGradient>
+
+    <pattern id="techGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1C568A" stroke-width="0.6" stroke-opacity="0.25" />
+      <circle cx="0" cy="0" r="1" fill="#39D0D8" fill-opacity="0.2" />
+    </pattern>
+
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#030A17" flood-opacity="0.45" />
+    </filter>
+
+    <filter id="neonGlow" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <clipPath id="outerClip">
+      <rect x="1" y="1" width="1198" height="428" rx="18" ry="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#outerClip)">
+    <rect width="1200" height="430" fill="url(#bgGrad)" />
+    <rect width="1200" height="430" fill="url(#techGrid)" />
+
+    <circle cx="140" cy="70" r="260" fill="url(#blueGlow)" />
+    <circle cx="1050" cy="360" r="280" fill="url(#cyanGlow)" />
+
+    <rect x="0" y="0" width="1200" height="3" fill="url(#accentGrad)" />
+
+    <g transform="translate(1116, 25)">
+      <circle cx="0" cy="0" r="4" fill="#1C568A" />
+      <circle cx="16" cy="0" r="4" fill="#2F81F7" opacity="0.8" />
+      <circle cx="32" cy="0" r="4" fill="#39D0D8" />
+    </g>
+
+    <g transform="translate(48, 38)">
+      <g class="anim-label-reveal">
+        <rect x="0" y="4" width="6" height="6" rx="1.5" fill="#39D0D8" />
+        <text x="15" y="11" fill="#39D0D8" font-size="11.5" font-weight="700" letter-spacing="2.4">GET TO KNOW ME</text>
+      </g>
+
+      <text x="0" y="48" fill="#F0F6FC" font-size="34" font-weight="800" letter-spacing="-0.4" class="anim-heading-reveal">About Me</text>
+
+      <rect x="0" y="61" width="68" height="3.5" rx="1.75" fill="url(#accentGrad)" filter="url(#neonGlow)" class="anim-underline-main" />
+      <rect x="75" y="61" width="14" height="3.5" rx="1.75" fill="#2F81F7" opacity="0.55" class="anim-underline-sub-1" />
+      <rect x="95" y="61" width="5" height="3.5" rx="1.75" fill="#39D0D8" opacity="0.35" class="anim-underline-sub-2" />
+
+      <text x="0" y="102" fill="#B7C7DA" font-size="15.2" font-weight="400" letter-spacing="0.15">
+        <tspan x="0" dy="0" class="anim-intro-line anim-intro-l1">I'm a technology enthusiast passionate about building solutions, exploring new</tspan>
+        <tspan x="0" dy="25" class="anim-intro-line anim-intro-l2">technologies, and solving real-world problems. I enjoy working across <tspan fill="#F0F6FC" font-weight="600" class="tech-glow tech-glow-1">Python</tspan><tspan>,</tspan></tspan>
+        <tspan x="0" dy="25" class="anim-intro-line anim-intro-l3"><tspan fill="#F0F6FC" font-weight="600" class="tech-glow tech-glow-2">SQL</tspan><tspan>, </tspan><tspan fill="#F0F6FC" font-weight="600" class="tech-glow tech-glow-3">C++</tspan><tspan>, </tspan><tspan fill="#F0F6FC" font-weight="600" class="tech-glow tech-glow-4">Data Analytics</tspan><tspan>, </tspan><tspan fill="#F0F6FC" font-weight="600" class="tech-glow tech-glow-5">Web Development</tspan><tspan>, and </tspan><tspan fill="#F0F6FC" font-weight="600" class="tech-glow tech-glow-6">AI/ML</tspan>, continuously learning</tspan>
+        <tspan x="0" dy="25" class="anim-intro-line anim-intro-l4">and expanding my technical skills. I love turning ideas into practical projects and</tspan>
+        <tspan x="0" dy="25" class="anim-intro-line anim-intro-l5">exploring how technology can make a meaningful impact.</tspan>
+      </text>
+
+      <g transform="translate(0, 225)">
+		<g class="anim-pill-wrap">
+        <rect x="0" y="0" width="445" height="44" rx="10" fill="url(#pillGrad)" stroke="#1C568A" stroke-width="1.2" class="anim-pill-box" />
+        <rect x="0" y="0" width="4.5" height="44" rx="2" fill="url(#accentVertGrad)" />
+        <g transform="translate(18, 13)">
+          <g stroke="#39D0D8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" class="anim-star-spin">
+            <polygon points="9 1 11.2 6.8 17 9 11.2 11.2 9 17 6.8 11.2 1 9 6.8 6.8 9 1" />
+          </g>
+        </g>
+        <text x="45" y="27" fill="#F0F6FC" font-size="14.5" font-weight="600" letter-spacing="0.3">
+          Curious by nature. <tspan fill="#39D0D8">Analytical by approach.</tspan>
+        </text>
+		</g>
+      </g>
+	  
+	  
+	  
+	  
+	  
+
+      <g transform="translate(0, 286)">
+        <line x1="0" y1="18" x2="535" y2="18" stroke="#1C568A" stroke-width="1" stroke-dasharray="4 4" />
+        <circle cx="8" cy="18" r="4" fill="#0A2140" stroke="#2F81F7" stroke-width="2" />
+        <text x="20" y="22" fill="#B7C7DA" font-size="11.5" font-weight="500" opacity="0.85">Harsh Belekar</text>
+        <text x="108" y="22" fill="#1C568A" font-size="12">•</text>
+        <text x="122" y="22" fill="#39D0D8" font-size="11.5" font-weight="600" letter-spacing="0.4">Building with Creativity &amp; Technology</text>
+        <polyline points="435,24 452,15 468,20 486,9 504,13 522,4" fill="none" stroke="url(#accentGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="anim-graph-line" />
+        <circle cx="522" cy="4" r="3" fill="#39D0D8" class="anim-graph-dot" />
+      </g>
+    </g>
+
+    <line x1="622" y1="42" x2="622" y2="358" stroke="#1C568A" stroke-width="1" stroke-opacity="0.45" />
+
+    <g transform="translate(646, 38)">
+
+      <g filter="url(#cardShadow)" class="anim-edu-card">
+        <rect x="0" y="0" width="506" height="164" rx="14" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1.3" />
+        <line x1="16" y1="0.8" x2="490" y2="0.8" stroke="#39D0D8" stroke-width="1" stroke-opacity="0.4" />
+
+        <rect x="20" y="22" width="46" height="46" rx="11" fill="#0A2140" stroke="#1C568A" stroke-width="1.2" />
+        <g transform="translate(31, 33)" fill="none" stroke="#39D0D8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+         <g class="anim-grad-cap">
+		  <path d="M12 3L1 8.5l11 5.5 11-5.5L12 3z" />
+          <path d="M5 10.8v5.7c0 1.8 3.1 3.5 7 3.5s7-1.7 7-3.5v-5.7" />
+          <path d="M22 9v6.5" />
+		 </g>
+        </g>
+		
+
+        <text x="80" y="34" fill="#39D0D8" font-size="11" font-weight="700" letter-spacing="1.8">EDUCATION</text>
+
+        <rect x="404" y="20" width="82" height="24" rx="12" fill="#07152D" stroke="#2F81F7" stroke-width="1" />
+        <text x="445" y="36" fill="#F0F6FC" font-size="11.5" font-weight="600" text-anchor="middle" letter-spacing="0.4">2022–2025</text>
+
+        <text x="80" y="59" fill="#F0F6FC" font-size="17.5" font-weight="700" letter-spacing="0.1">B.Sc. Information Technology</text>
+        <text x="110" y="75" fill="#39D0D8" font-size="11.5" font-weight="600" text-anchor="middle" letter-spacing="0.4" class="anim-cgpa-badge">9.63 CGPA</text>
+
+        <line x1="20" y1="82" x2="486" y2="82" stroke="#1C568A" stroke-width="1" stroke-opacity="0.5" />
+
+        <g transform="translate(20, 104)">
+          <g class="anim-edu-item anim-edu-item-1">
+            <circle cx="5" cy="-4" r="3" fill="#2F81F7" class="anim-edu-bullet anim-edu-bullet-1" />
+            <text x="16" y="0" fill="#F0F6FC" font-size="13.5" font-weight="600">University of Mumbai</text>
+          </g>
+
+          <g class="anim-edu-item anim-edu-item-2">
+            <circle cx="5" cy="20" r="3" fill="#39D0D8" class="anim-edu-bullet anim-edu-bullet-2" />
+            <text x="16" y="24" fill="#B7C7DA" font-size="13" font-weight="400">N.B. Mehta Science College, Bordi-Dahanu</text>
+          </g>
+
+          <g class="anim-edu-item anim-edu-item-3">
+            <circle cx="5" cy="44" r="3" fill="#2F81F7" class="anim-edu-bullet anim-edu-bullet-3" />
+            <text x="16" y="48" fill="#B7C7DA" font-size="13" font-weight="400">Academic Project: 
+            <tspan fill="#39D0D8" font-weight="600">Autonomous Drone</tspan>
+            </text>
+          </g>
+        </g>
+      </g>
+
+      <g transform="translate(0, 179)">
+
+        <g filter="url(#cardShadow)" class="anim-tech-card-left">
+          <rect x="0" y="0" width="245" height="148" rx="14" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1.3" />
+          <rect x="20" y="0" width="54" height="3" rx="1.5" fill="#39D0D8" class="anim-top-accent-left" />
+
+          <rect x="20" y="20" width="42" height="42" rx="10" fill="#0A2140" stroke="#1C568A" stroke-width="1.2" />
+          <g transform="translate(29, 29)" fill="none" stroke="#39D0D8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="20" x2="4" y2="13" />
+            <line x1="10" y1="20" x2="10" y2="7" />
+            <line x1="16" y1="20" x2="16" y2="11" />
+            <line x1="22" y1="20" x2="22" y2="4" />
+            <line x1="1" y1="20" x2="23" y2="20" stroke="#2F81F7" />
+          </g>
+
+          <g transform="translate(182, 26)" opacity="0.45">
+            <rect x="0" y="14" width="5" height="12" rx="1.5" fill="#2F81F7" class="anim-mini-bar anim-mini-bar-1" />
+            <rect x="9" y="8" width="5" height="18" rx="1.5" fill="#39D0D8" class="anim-mini-bar anim-mini-bar-2" />
+            <rect x="18" y="11" width="5" height="15" rx="1.5" fill="#2F81F7" class="anim-mini-bar anim-mini-bar-3" />
+            <rect x="27" y="3" width="5" height="23" rx="1.5" fill="#39D0D8" class="anim-mini-bar anim-mini-bar-4" />
+          </g>
+
+          <text x="20" y="92" fill="#F0F6FC" font-size="16.5" font-weight="700">Data Analysis</text>
+          <text x="20" y="116" fill="#39D0D8" font-size="13" font-weight="500" letter-spacing="0.2">Explore · Understand · Explain</text>
+        </g>
+
+        <g transform="translate(261, 0)" filter="url(#cardShadow)" class="anim-tech-card-right">
+          <rect x="0" y="0" width="245" height="148" rx="14" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1.3" />
+          <rect x="20" y="0" width="54" height="3" rx="1.5" fill="#2F81F7" class="anim-top-accent-right" />
+
+          <rect x="20" y="20" width="42" height="42" rx="10" fill="#0A2140" stroke="#1C568A" stroke-width="1.2" />
+
+          <g transform="translate(29, 29)" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+            
+            <path d="M12 4.5
+              C10.5 2.5 7.5 3.2 7 5.5
+              C4.5 5 3 7 4 9
+              C2.5 10.5 3.5 13 5.5 13.5
+              C4.5 16 6 18.5 8.5 18.5
+              C9.5 21 12 20 12 18.5" stroke="#39D0D8" />
+
+            <path d="M12 4.5
+              C13.5 2.5 16.5 3.2 17 5.5
+              C19.5 5 21 7 20 9
+              C21.5 10.5 20.5 13 18.5 13.5
+              C19.5 16 18 18.5 15.5 18.5
+              C14.5 21 12 20 12 18.5" stroke="#2F81F7" />
+
+            
+            <path d="M12 4.5 V18.5" stroke="#39D0D8" opacity="0.85" class="anim-circuit-path anim-circuit-path-b" />
+
+            
+            <path d="M7 8.5 H10 L12 11" stroke="#2F81F7" class="anim-circuit-path anim-circuit-path-a" />
+            <path d="M17 8.5 H14 L12 11" stroke="#39D0D8" class="anim-circuit-path anim-circuit-path-b" />
+            <path d="M7.5 15 H10 L12 13" stroke="#39D0D8" class="anim-circuit-path anim-circuit-path-c" />
+            <path d="M16.5 15 H14 L12 13" stroke="#2F81F7" class="anim-circuit-path anim-circuit-path-d" />
+
+            
+            <circle cx="7" cy="8.5" r="1.3" fill="#39D0D8" stroke="none" class="anim-circuit-node anim-circuit-node-1" />
+            <circle cx="17" cy="8.5" r="1.3" fill="#2F81F7" stroke="none" class="anim-circuit-node anim-circuit-node-2" />
+            <circle cx="7.5" cy="15" r="1.2" fill="#2F81F7" stroke="none" class="anim-circuit-node anim-circuit-node-3" />
+            <circle cx="16.5" cy="15" r="1.2" fill="#39D0D8" stroke="none" class="anim-circuit-node anim-circuit-node-4" />
+            <circle cx="12" cy="11" r="1.2" fill="#39D0D8" stroke="none" class="anim-circuit-node anim-circuit-node-5" />
+
+          </g>
+
+          <g transform="translate(182, 26)" opacity="0.45" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+
+            
+            <path d="M16 3
+              C13 1 9 2.5 9 6
+              C5 5 3 9 5 12
+              C2 15 5 19 8 19
+              C9 23 13 23 16 21" stroke="#39D0D8" />
+
+            <path d="M16 3
+              C19 1 23 2.5 23 6
+              C27 5 29 9 27 12
+              C30 15 27 19 24 19
+              C23 23 19 23 16 21" stroke="#2F81F7" />
+
+            
+            <path d="M16 3 V21" stroke="#39D0D8" class="anim-circuit-path anim-circuit-path-c" />
+
+            
+            <path d="M9 8 H13 L16 11" stroke="#2F81F7" class="anim-circuit-path anim-circuit-path-a" />
+            <path d="M23 8 H19 L16 11" stroke="#39D0D8" class="anim-circuit-path anim-circuit-path-b" />
+            <path d="M9 16 H13 L16 13" stroke="#39D0D8" class="anim-circuit-path anim-circuit-path-c" />
+            <path d="M23 16 H19 L16 13" stroke="#2F81F7" class="anim-circuit-path anim-circuit-path-d" />
+
+            
+            <circle cx="9" cy="8" r="2" fill="#39D0D8" stroke="none" class="anim-circuit-node anim-circuit-node-1" />
+            <circle cx="23" cy="8" r="2" fill="#2F81F7" stroke="none" class="anim-circuit-node anim-circuit-node-2" />
+            <circle cx="9" cy="16" r="2" fill="#2F81F7" stroke="none" class="anim-circuit-node anim-circuit-node-3" />
+            <circle cx="23" cy="16" r="2" fill="#39D0D8" stroke="none" class="anim-circuit-node anim-circuit-node-4" />
+            <circle cx="16" cy="11" r="1.5" fill="#39D0D8" stroke="none" class="anim-circuit-node anim-circuit-node-5" />
+
+          </g>
+
+          <text x="20" y="92" fill="#F0F6FC" font-size="16.5" font-weight="700">Creative Coding</text>
+          <text x="20" y="116" fill="#39D0D8" font-size="13" font-weight="500" letter-spacing="0.2">Imagine · Design · Develop</text>
+        </g>
+
+      </g>
+    </g>
+
+    <g transform="translate(0, 380)">
+      <line x1="48" y1="0" x2="1152" y2="0" stroke="#1C568A" stroke-width="1" stroke-opacity="0.5" />
+      <rect x="560" y="-1.5" width="80" height="3" rx="1.5" fill="url(#accentGrad)" />
+
+      <text x="622" y="28" fill="#B7C7DA" font-size="11.5" font-weight="700" letter-spacing="3.2" text-anchor="middle">
+        <tspan class="anim-bottom-word anim-bw-1">CODE</tspan> <tspan fill="#39D0D8">·</tspan> <tspan class="anim-bottom-word anim-bw-2">CREATE</tspan> <tspan fill="#39D0D8">·</tspan> <tspan class="anim-bottom-word anim-bw-3">ANALYZE</tspan> <tspan fill="#39D0D8">·</tspan> 
+        <tspan class="anim-bottom-word anim-bw-4">INNOVATE</tspan> <tspan fill="#39D0D8">·</tspan> <tspan class="anim-bottom-word anim-bw-5">LEARN</tspan>
+      </text>
+    </g>
+
+    <rect x="1" y="1" width="1198" height="428" rx="18" ry="18" fill="none" stroke="url(#borderGrad)" stroke-width="1.8" />
+  </g>
+</svg>
