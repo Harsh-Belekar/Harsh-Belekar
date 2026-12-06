@@ -1,0 +1,1302 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" width="1200" height="1000" aria-label="GitHub Analytics Dashboard for 2025 and 2026" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07152D" />
+      <stop offset="55%" stop-color="#091C38" />
+      <stop offset="100%" stop-color="#061124" />
+    </linearGradient>
+
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0A2140" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#0E294E" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0A2140" stop-opacity="0.95" />
+    </linearGradient>
+
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#123059" />
+      <stop offset="100%" stop-color="#0E2546" />
+    </linearGradient>
+
+    <linearGradient id="cyanBlueGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2F81F7" />
+      <stop offset="100%" stop-color="#39D0D8" />
+    </linearGradient>
+
+    <linearGradient id="flameGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#39D0D8" />
+      <stop offset="55%" stop-color="#2F81F7" />
+      <stop offset="100%" stop-color="#1D5FD6" />
+    </linearGradient>
+
+    
+    <linearGradient id="trophyGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082" />
+      <stop offset="50%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <linearGradient id="trophyPink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F472B6" />
+      <stop offset="100%" stop-color="#DB2777" />
+    </linearGradient>
+    <linearGradient id="trophyCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9" />
+      <stop offset="100%" stop-color="#0891B2" />
+    </linearGradient>
+    <linearGradient id="trophyGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ADE80" />
+      <stop offset="100%" stop-color="#16A34A" />
+    </linearGradient>
+    <linearGradient id="trophyOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="trophyBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+
+    
+    <filter id="cardGlow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#030B18" flood-opacity="0.55" />
+    </filter>
+    <filter id="softHighlight" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .title-main { font-size: 26px; font-weight: 800; fill: #F0F6FC; letter-spacing: -0.4px; }
+      .subtitle-main { font-size: 13px; font-weight: 500; fill: #B7C7DA; }
+      .section-title { font-size: 15px; font-weight: 700; fill: #F0F6FC; letter-spacing: 0.2px; }
+      .stat-num { font-size: 26px; font-weight: 800; fill: #F0F6FC; }
+      .stat-label { font-size: 12px; font-weight: 600; fill: #B7C7DA; }
+      .heatmap-title { font-size: 14px; font-weight: 700; fill: #F0F6FC; }
+      .heatmap-total { font-size: 13px; font-weight: 700; fill: #39D0D8; }
+      .month-lbl { font-size: 9.5px; font-weight: 600; fill: #8FA6C2; }
+      .legend-lbl { font-size: 9.5px; font-weight: 600; fill: #8FA6C2; }
+      .ach-name { font-size: 10.5px; font-weight: 700; fill: #B7C7DA; }
+      .ach-title { font-size: 11px; font-weight: 700; fill: #F0F6FC; }
+      .ach-pts { font-size: 10.5px; font-weight: 700; }
+      .streak-head { font-size: 12px; font-weight: 700; fill: #B7C7DA; letter-spacing: 0.4px; }
+      .streak-big { font-size: 28px; font-weight: 800; fill: #F0F6FC; }
+      .streak-sub { font-size: 11px; font-weight: 500; fill: #8FA6C2; }
+      .lang-lbl { font-size: 12px; font-weight: 700; fill: #F0F6FC; }
+    </style>
+
+    <!-- ===== animation additions (defs) ===== -->
+    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#39D0D8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#8FE9F0" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#39D0D8" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="shineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="pyGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3776AB" />
+      <stop offset="100%" stop-color="#FFD43B" />
+    </linearGradient>
+    <radialGradient id="logoGlow">
+      <stop offset="0%" stop-color="#39D0D8" stop-opacity="0.55" />
+      <stop offset="60%" stop-color="#2F81F7" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#2F81F7" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="flameAura">
+      <stop offset="0%" stop-color="#39D0D8" stop-opacity="0.45" />
+      <stop offset="55%" stop-color="#2F81F7" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#2F81F7" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="haloGold"><stop offset="0%" stop-color="#F59E0B" stop-opacity="0.50" /><stop offset="100%" stop-color="#F59E0B" stop-opacity="0" /></radialGradient>
+    <radialGradient id="haloPink"><stop offset="0%" stop-color="#F472B6" stop-opacity="0.50" /><stop offset="100%" stop-color="#F472B6" stop-opacity="0" /></radialGradient>
+    <radialGradient id="haloCyan"><stop offset="0%" stop-color="#39D0D8" stop-opacity="0.50" /><stop offset="100%" stop-color="#39D0D8" stop-opacity="0" /></radialGradient>
+    <radialGradient id="haloGreen"><stop offset="0%" stop-color="#4ADE80" stop-opacity="0.50" /><stop offset="100%" stop-color="#4ADE80" stop-opacity="0" /></radialGradient>
+    <radialGradient id="haloBlue"><stop offset="0%" stop-color="#60A5FA" stop-opacity="0.50" /><stop offset="100%" stop-color="#60A5FA" stop-opacity="0" /></radialGradient>
+    <radialGradient id="haloOrange"><stop offset="0%" stop-color="#FB923C" stop-opacity="0.50" /><stop offset="100%" stop-color="#FB923C" stop-opacity="0" /></radialGradient>
+    <radialGradient id="haloGray"><stop offset="0%" stop-color="#8FA6C2" stop-opacity="0.45" /><stop offset="100%" stop-color="#8FA6C2" stop-opacity="0" /></radialGradient>
+
+    <clipPath id="clipStat"><rect width="372" height="84" rx="10" /></clipPath>
+    <clipPath id="clipBadge"><rect width="170" height="40" rx="8" /></clipPath>
+    <clipPath id="clipTitle"><rect class="clip-t" x="70" y="8" width="290" height="36" /></clipPath>
+    <clipPath id="clipSub"><rect class="clip-s" x="70" y="40" width="400" height="22" /></clipPath>
+
+    <clipPath id="clipT0"><path d="M55 34h24v12c0 6.6-5.4 12-12 12s-12-5.4-12-12V34z" /><rect x="64" y="58" width="6" height="6" /><rect x="57" y="64" width="20" height="4" rx="1.5" /></clipPath>
+    <clipPath id="clipT1"><polygon points="57,32 65,32 61,45 53,45" /><polygon points="69,32 77,32 81,45 73,45" /><circle cx="67" cy="54" r="11" /></clipPath>
+    <clipPath id="clipT2"><path d="M54 34h26v13c0 9.5-13 18-13 18s-13-8.5-13-18V34z" /></clipPath>
+    <clipPath id="clipT3"><path d="M67 34l4.3 8.8 9.7 1.4-7 6.8 1.7 9.6-8.7-4.6-8.7 4.6 1.7-9.6-7-6.8 9.7-1.4z" /></clipPath>
+    <clipPath id="clipT4"><circle cx="67" cy="49" r="15" /></clipPath>
+    <clipPath id="clipT5"><rect x="52" y="35" width="30" height="26" rx="7" /></clipPath>
+    <clipPath id="clipT6"><polygon points="67,33 78,44 67,64 56,44" /></clipPath>
+    <clipPath id="clipT7"><circle cx="67" cy="49" r="14" /></clipPath>
+
+    <style>
+      /* ===== animation layer (CSS only, no JavaScript) ===== */
+      .ov { opacity: 0; }
+      .fb { transform-box: fill-box; transform-origin: center; }
+
+      /* 1 neon border sweep */
+      @keyframes borderRun { to { stroke-dashoffset: -4371; } }
+      @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+      .border-run { stroke-dasharray: 300 4071; animation: fadeIn 1.2s ease 0.4s both, borderRun 9s linear infinite; }
+      .border-glow { stroke-dasharray: 300 4071; animation: fadeIn 1.2s ease 0.4s both, borderRun 9s linear infinite; }
+
+      /* 4 card glow pulse */
+      @keyframes cardGlowK { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+      .gp { animation: cardGlowK 4s ease-in-out infinite; }
+
+      /* 5 logo glow */
+      @keyframes logoK { 0%, 100% { opacity: 0.25; transform: scale(0.88); } 50% { opacity: 1; transform: scale(1.1); } }
+      .logo-halo { animation: logoK 3.6s ease-in-out infinite; }
+
+      /* 6 heading reveal (plays once) */
+      @keyframes clipTK { from { width: 0; } to { width: 290px; } }
+      @keyframes clipSK { from { width: 0; } to { width: 400px; } }
+      @keyframes txtIn { from { opacity: 0; } to { opacity: 1; } }
+      .clip-t { animation: clipTK 1.0s cubic-bezier(.3,.7,.2,1) 0.2s both; }
+      .clip-s { animation: clipSK 1.0s cubic-bezier(.3,.7,.2,1) 0.75s both; }
+      .t-reveal { animation: txtIn 0.9s ease 0.2s both; }
+      .s-reveal { animation: txtIn 0.9s ease 0.75s both; }
+
+      /* 7 status indicator */
+      @keyframes dotK { 0%, 100% { transform: scale(0.92); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } }
+      @keyframes ringK { 0% { transform: scale(0.8); opacity: 0.55; } 100% { transform: scale(2.1); opacity: 0; } }
+      .st-dot { animation: dotK 2.6s ease-in-out infinite; }
+      .st-ring { animation: ringK 2.6s ease-out infinite; }
+
+      /* 8 / 15 / 23 counters (original text is revealed at the end of every count) */
+      @keyframes cfK { 0%, 100% { opacity: 1; } }
+      @keyframes crK { from { opacity: 0; } to { opacity: 1; } }
+      .cf { opacity: 0; animation-name: cfK; animation-timing-function: linear; animation-fill-mode: none; }
+      .cr { animation: crK 0.01s linear both; }
+
+      /* 9 stat icons */
+      @keyframes icPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+      @keyframes icBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+      @keyframes icSpark { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.14); opacity: 1; } }
+      @keyframes icGlow { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+      @keyframes icDot { 0%, 100% { transform: scale(0.75); } 50% { transform: scale(1.3); } }
+      @keyframes icRing { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.08); opacity: 1; } }
+      .ic-pulse { animation: icPulse 3s ease-in-out infinite; }
+      .ic-bob { animation: icBob 3.4s ease-in-out infinite; }
+      .ic-spark { animation: icSpark 2.8s ease-in-out infinite; }
+      .ic-glow { animation: icGlow 3s ease-in-out infinite; }
+      .ic-dot { animation: icDot 2.8s ease-in-out infinite; }
+      .ic-ring { animation: icRing 2.8s ease-in-out infinite; }
+
+      /* 10 card light sweep / 28 badge sweep / 17 trophy shine */
+      @keyframes swp { 0% { transform: translateX(0); } 35%, 100% { transform: translateX(460px); } }
+      @keyframes swpB { 0% { transform: translateX(0); } 40%, 100% { transform: translateX(260px); } }
+      @keyframes swpT { 0% { transform: translateX(0); } 30%, 100% { transform: translateX(70px); } }
+      .sweep { animation: swp 5s ease-in-out infinite; }
+      .sweep-b { animation: swpB 4.4s ease-in-out infinite; }
+      .shine { animation: swpT 4.2s ease-in-out infinite; }
+
+      /* 11 accent bars */
+      @keyframes barK { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+      .ab { animation: barK 3s ease-in-out infinite; }
+
+      /* 12 heatmap sequential reveal */
+      @keyframes hcK { from { opacity: 0; } to { opacity: 1; } }
+      .hc { animation: hcK 0.4s ease-out both; }
+
+      /* 13 contribution glow pulses */
+      @keyframes hpK { 0%, 55%, 100% { opacity: 0; } 78% { opacity: 0.9; } }
+      .hp { opacity: 0; animation: hpK 4s ease-in-out infinite; }
+
+      /* 16 trophy float, 18 achievement glow, 19 sparkle, 20 card reveal */
+      @keyframes fltK { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+      @keyframes haloK { 0%, 100% { opacity: 0; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.08); } }
+      @keyframes spkK { 0%, 60%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); } 30% { opacity: 1; transform: scale(1) rotate(45deg); } }
+      @keyframes rvK { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      .tf { animation: fltK 4s ease-in-out infinite; }
+      .halo { animation: haloK 3.4s ease-in-out infinite; }
+      .spk { opacity: 0; animation: spkK 2.8s ease-in-out infinite; }
+      .rv { animation: rvK 0.6s cubic-bezier(.2,.7,.2,1) both; }
+
+      /* 21 flame flicker, 22 flame glow */
+      @keyframes flameK {
+        0%   { transform: scale(1, 1); opacity: 1; }
+        22%  { transform: scale(0.97, 1.05); opacity: 0.92; }
+        48%  { transform: scale(1.03, 0.96); opacity: 1; }
+        73%  { transform: scale(0.98, 1.04); opacity: 0.94; }
+        100% { transform: scale(1, 1); opacity: 1; }
+      }
+      @keyframes auraK { 0%, 100% { opacity: 0.2; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.15); } }
+      .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flameK 2s ease-in-out infinite; }
+      .aura { animation: auraK 3.2s ease-in-out infinite; }
+
+      /* 25 language icons, 26 badge glow, 27 floating badges */
+      @keyframes liK { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+      @keyframes bgK { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+      @keyframes bfK { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
+      .li { animation: liK 3s ease-in-out infinite; }
+      .bglow { animation: bgK 3.4s ease-in-out infinite; }
+      .bf { animation: bfK 4s ease-in-out infinite; }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; }
+      }
+    </style>
+  </defs>
+
+  
+  <rect width="1200" height="1000" rx="14" fill="url(#bgGrad)" />
+  <rect x="0.75" y="0.75" width="1198.5" height="998.5" rx="13.5" fill="none" stroke="#1C568A" stroke-width="1.5" />
+  <rect class="border-glow" opacity="0" x="0.75" y="0.75" width="1198.5" height="998.5" rx="13.5" fill="none" stroke="#2F81F7" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round" />
+  <rect class="border-run" opacity="0" x="0.75" y="0.75" width="1198.5" height="998.5" rx="13.5" fill="none" stroke="#39D0D8" stroke-width="1.8" stroke-linecap="round" />
+
+  
+  <rect x="24" y="0" width="1152" height="3" rx="1.5" fill="url(#cyanBlueGrad)" opacity="0.85" />
+
+  
+  <g id="dashboard-header" transform="translate(24, 18)">
+    <rect width="1152" height="72" rx="10" fill="url(#headerGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+    
+    <circle class="ov fb logo-halo" cx="42" cy="36.5" r="24" fill="url(#logoGlow)" />
+    <g transform="translate(22, 16)" fill="#F0F6FC">
+      <path d="M20 1.5C9.5 1.5 1 10 1 20.5c0 8.4 5.45 15.53 13 18.04.95.18 1.3-.41 1.3-.92 0-.45-.02-1.65-.03-3.24-5.29 1.15-6.41-2.55-6.41-2.55-.87-2.2-2.12-2.79-2.12-2.79-1.73-1.18.13-1.16.13-1.16 1.91.13 2.92 1.97 2.92 1.97 1.7 2.91 4.46 2.07 5.55 1.58.17-1.23.67-2.07 1.21-2.55-4.22-.48-8.66-2.11-8.66-9.4 0-2.08.74-3.78 1.96-5.11-.2-.48-.85-2.42.19-5.05 0 0 1.6-.51 5.24 1.95 1.52-.42 3.15-.63 4.77-.64 1.62.01 3.25.22 4.77.64 3.64-2.46 5.24-1.95 5.24-1.95 1.04 2.63.39 4.57.19 5.05 1.22 1.33 1.96 3.03 1.96 5.11 0 7.31-4.45 8.91-8.68 9.38.69.59 1.3 1.76 1.3 3.55 0 2.56-.02 4.63-.02 5.26 0 .51.35 1.11 1.31.92 7.55-2.52 12.99-9.64 12.99-18.04C39 10 30.5 1.5 20 1.5z" />
+    </g>
+    <text x="74" y="34" class="font-sans title-main t-reveal" clip-path="url(#clipTitle)">GitHub Analytics</text>
+    <text x="74" y="54" class="font-sans subtitle-main s-reveal" clip-path="url(#clipSub)">My Coding Journey, Contributions &amp; Achievements</text>
+    
+    <rect x="984" y="21" width="144" height="30" rx="15" fill="#102B50" stroke="#1C568A" stroke-width="1" />
+    <circle class="ov fb st-ring" cx="1001" cy="36" r="4.5" fill="#39D0D8" fill-opacity="0.45" />
+    <circle class="fb st-dot" cx="1001" cy="36" r="4.5" fill="#39D0D8" filter="url(#softHighlight)" />
+    <text x="1014" y="40" class="font-sans" font-size="11.5" font-weight="600" fill="#B7C7DA">Data &amp; Python Dev</text>
+  </g>
+
+  
+  <g id="github-overview" transform="translate(24, 106)">
+    <text x="2" y="14" class="font-sans section-title">GitHub Overview</text>
+
+    
+    
+    <g transform="translate(0, 24)">
+      <rect width="372" height="84" rx="10" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+      <rect class="ov gp" style="animation-delay:-0.00s;animation-duration:3.60s" x="-1.5" y="-1.5" width="375" height="87" rx="11.5" fill="none" stroke="#2F81F7" stroke-opacity="0.22" stroke-width="3" />
+      <rect class="ov gp" style="animation-delay:-0.00s;animation-duration:3.60s" width="372" height="84" rx="10" fill="none" stroke="#39D0D8" stroke-opacity="0.6" stroke-width="1" />
+      <g clip-path="url(#clipStat)"><polygon class="sweep" style="animation-delay:0.6s" points="-60,0 -4,0 -24,84 -80,84" fill="url(#sweepGrad)" opacity="1" /></g>
+      <rect class="ab" style="animation-delay:-0.0s" x="0" y="14" width="4" height="56" rx="2" fill="#2F81F7" />
+      <rect x="18" y="21" width="42" height="42" rx="9" fill="#2F81F7" fill-opacity="0.15" stroke="#2F81F7" stroke-opacity="0.45" stroke-width="1" />
+      <g class="fb ic-pulse" style="animation-delay:-0.00s">
+        <circle cx="39" cy="42" r="7" fill="none" stroke="#2F81F7" stroke-width="2.2" />
+        <line x1="25" y1="42" x2="32" y2="42" stroke="#2F81F7" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="46" y1="42" x2="53" y2="42" stroke="#2F81F7" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:0.90s;animation-duration:0.13s">0</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:1.03s;animation-duration:0.13s">305</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:1.16s;animation-duration:0.13s">567</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:1.29s;animation-duration:0.13s">789</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:1.41s;animation-duration:0.13s">974</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:1.54s;animation-duration:0.13s">1,125</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:1.67s;animation-duration:0.13s">1,246</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:1.80s;animation-duration:0.13s">1,340</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:1.93s;animation-duration:0.13s">1,411</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.06s;animation-duration:0.13s">1,462</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.19s;animation-duration:0.13s">1,496</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.31s;animation-duration:0.13s">1,517</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.44s;animation-duration:0.13s">1,528</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.57s;animation-duration:0.13s">1,531</text>
+      <text x="74" y="42" class="font-sans stat-num cr" style="animation-delay:2.70s">1,532</text>
+      <text x="74" y="62" class="font-sans stat-label">Total Commits</text>
+    </g>
+
+    
+    <g transform="translate(390, 24)">
+      <rect width="372" height="84" rx="10" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+      <rect class="ov gp" style="animation-delay:-0.43s;animation-duration:3.95s" x="-1.5" y="-1.5" width="375" height="87" rx="11.5" fill="none" stroke="#2F81F7" stroke-opacity="0.22" stroke-width="3" />
+      <rect class="ov gp" style="animation-delay:-0.43s;animation-duration:3.95s" width="372" height="84" rx="10" fill="none" stroke="#39D0D8" stroke-opacity="0.6" stroke-width="1" />
+      <g clip-path="url(#clipStat)"><polygon class="sweep" style="animation-delay:1.4s" points="-60,0 -4,0 -24,84 -80,84" fill="url(#sweepGrad)" opacity="1" /></g>
+      <rect class="ab" style="animation-delay:-0.5s" x="0" y="14" width="4" height="56" rx="2" fill="#39D0D8" />
+      <rect x="18" y="21" width="42" height="42" rx="9" fill="#39D0D8" fill-opacity="0.15" stroke="#39D0D8" stroke-opacity="0.45" stroke-width="1" />
+      <g class="fb ic-bob" style="animation-delay:-0.45s">
+        <path d="M30 31h16c1.1 0 2 .9 2 2v17c0 .6-.4 1-1 1H31c-1.7 0-3-1.3-3-3V33c0-1.1.9-2 2-2z" fill="none" stroke="#39D0D8" stroke-width="2" />
+        <line x1="32" y1="47" x2="47" y2="47" stroke="#39D0D8" stroke-width="1.8" />
+      </g>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:1.20s;animation-duration:0.16s">0</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:1.36s;animation-duration:0.16s">8</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:1.53s;animation-duration:0.16s">14</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:1.69s;animation-duration:0.16s">20</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:1.85s;animation-duration:0.16s">25</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.02s;animation-duration:0.16s">29</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.18s;animation-duration:0.16s">32</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.35s;animation-duration:0.16s">34</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.51s;animation-duration:0.16s">36</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.67s;animation-duration:0.16s">37</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.84s;animation-duration:0.16s">38</text>
+      <text x="74" y="42" class="font-sans stat-num cr" style="animation-delay:3.00s">39</text>
+      <text x="74" y="62" class="font-sans stat-label">Public Repositories</text>
+    </g>
+
+    
+    <g transform="translate(780, 24)">
+      <rect width="372" height="84" rx="10" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+      <rect class="ov gp" style="animation-delay:-0.86s;animation-duration:4.30s" x="-1.5" y="-1.5" width="375" height="87" rx="11.5" fill="none" stroke="#2F81F7" stroke-opacity="0.22" stroke-width="3" />
+      <rect class="ov gp" style="animation-delay:-0.86s;animation-duration:4.30s" width="372" height="84" rx="10" fill="none" stroke="#39D0D8" stroke-opacity="0.6" stroke-width="1" />
+      <g clip-path="url(#clipStat)"><polygon class="sweep" style="animation-delay:2.2s" points="-60,0 -4,0 -24,84 -80,84" fill="url(#sweepGrad)" opacity="1" /></g>
+      <rect class="ab" style="animation-delay:-1.0s" x="0" y="14" width="4" height="56" rx="2" fill="#F59E0B" />
+      <rect x="18" y="21" width="42" height="42" rx="9" fill="#F59E0B" fill-opacity="0.15" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1" />
+      <g class="fb ic-spark" style="animation-delay:-0.90s">
+        <path d="M39 30.5l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.8-5.4 2.8 1-6.1-4.4-4.3 6.1-.9z" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round" />
+      </g>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:1.50s;animation-duration:0.16s">0</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:1.66s;animation-duration:0.16s">13</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:1.83s;animation-duration:0.16s">23</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:1.99s;animation-duration:0.16s">32</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.15s;animation-duration:0.16s">40</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.32s;animation-duration:0.16s">46</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.48s;animation-duration:0.16s">51</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.65s;animation-duration:0.16s">55</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.81s;animation-duration:0.16s">58</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.97s;animation-duration:0.16s">60</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:3.14s;animation-duration:0.16s">62</text>
+      <text x="74" y="42" class="font-sans stat-num cr" style="animation-delay:3.30s">63</text>
+      <text x="74" y="62" class="font-sans stat-label">Total Stars</text>
+    </g>
+
+    
+    
+    <g transform="translate(0, 118)">
+      <rect width="372" height="84" rx="10" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+      <rect class="ov gp" style="animation-delay:-1.29s;animation-duration:4.65s" x="-1.5" y="-1.5" width="375" height="87" rx="11.5" fill="none" stroke="#2F81F7" stroke-opacity="0.22" stroke-width="3" />
+      <rect class="ov gp" style="animation-delay:-1.29s;animation-duration:4.65s" width="372" height="84" rx="10" fill="none" stroke="#39D0D8" stroke-opacity="0.6" stroke-width="1" />
+      <g clip-path="url(#clipStat)"><polygon class="sweep" style="animation-delay:3.0s" points="-60,0 -4,0 -24,84 -80,84" fill="url(#sweepGrad)" opacity="1" /></g>
+      <rect class="ab" style="animation-delay:-1.5s" x="0" y="14" width="4" height="56" rx="2" fill="#39D0D8" />
+      <rect x="18" y="21" width="42" height="42" rx="9" fill="#39D0D8" fill-opacity="0.15" stroke="#39D0D8" stroke-opacity="0.45" stroke-width="1" />
+      <g class="fb ic-pulse" style="animation-delay:-1.35s">
+        <circle cx="32" cy="34" r="3.5" fill="none" stroke="#39D0D8" stroke-width="2" />
+        <circle cx="32" cy="50" r="3.5" fill="none" stroke="#39D0D8" stroke-width="2" />
+        <circle cx="46" cy="48" r="3.5" fill="none" stroke="#39D0D8" stroke-width="2" />
+        <line x1="32" y1="37.5" x2="32" y2="46.5" stroke="#39D0D8" stroke-width="2" />
+        <path d="M46 44.5v-4c0-3.5-2.5-6-6-6h-4.5" fill="none" stroke="#39D0D8" stroke-width="2" />
+      </g>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:1.80s;animation-duration:0.15s">0</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:1.95s;animation-duration:0.15s">26</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.10s;animation-duration:0.15s">47</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.25s;animation-duration:0.15s">66</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.40s;animation-duration:0.15s">81</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.55s;animation-duration:0.15s">94</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.70s;animation-duration:0.15s">104</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.85s;animation-duration:0.15s">112</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:3.00s;animation-duration:0.15s">118</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:3.15s;animation-duration:0.15s">122</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:3.30s;animation-duration:0.15s">125</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:3.45s;animation-duration:0.15s">127</text>
+      <text x="74" y="42" class="font-sans stat-num cr" style="animation-delay:3.60s">128</text>
+      <text x="74" y="62" class="font-sans stat-label">Pull Requests</text>
+    </g>
+
+    
+    <g transform="translate(390, 118)">
+      <rect width="372" height="84" rx="10" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+      <rect class="ov gp" style="animation-delay:-1.72s;animation-duration:3.60s" x="-1.5" y="-1.5" width="375" height="87" rx="11.5" fill="none" stroke="#2F81F7" stroke-opacity="0.22" stroke-width="3" />
+      <rect class="ov gp" style="animation-delay:-1.72s;animation-duration:3.60s" width="372" height="84" rx="10" fill="none" stroke="#39D0D8" stroke-opacity="0.6" stroke-width="1" />
+      <g clip-path="url(#clipStat)"><polygon class="sweep" style="animation-delay:3.8s" points="-60,0 -4,0 -24,84 -80,84" fill="url(#sweepGrad)" opacity="1" /></g>
+      <rect class="ab" style="animation-delay:-2.0s" x="0" y="14" width="4" height="56" rx="2" fill="#2F81F7" />
+      <rect x="18" y="21" width="42" height="42" rx="9" fill="#2F81F7" fill-opacity="0.15" stroke="#2F81F7" stroke-opacity="0.45" stroke-width="1" />
+      <circle class="fb ic-ring" cx="39" cy="42" r="9.5" fill="none" stroke="#2F81F7" stroke-width="2" />
+      <circle class="fb ic-dot" cx="39" cy="42" r="2.5" fill="#2F81F7" />
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.10s;animation-duration:0.16s">0</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.26s;animation-duration:0.16s">9</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.43s;animation-duration:0.16s">16</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.59s;animation-duration:0.16s">22</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.75s;animation-duration:0.16s">27</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.92s;animation-duration:0.16s">32</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:3.08s;animation-duration:0.16s">35</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:3.25s;animation-duration:0.16s">38</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:3.41s;animation-duration:0.16s">40</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:3.57s;animation-duration:0.16s">41</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:3.74s;animation-duration:0.16s">42</text>
+      <text x="74" y="42" class="font-sans stat-num cr" style="animation-delay:3.90s">43</text>
+      <text x="74" y="62" class="font-sans stat-label">Issues</text>
+    </g>
+
+    
+    <g transform="translate(780, 118)">
+      <rect width="372" height="84" rx="10" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+      <rect class="ov gp" style="animation-delay:-2.15s;animation-duration:3.95s" x="-1.5" y="-1.5" width="375" height="87" rx="11.5" fill="none" stroke="#2F81F7" stroke-opacity="0.22" stroke-width="3" />
+      <rect class="ov gp" style="animation-delay:-2.15s;animation-duration:3.95s" width="372" height="84" rx="10" fill="none" stroke="#39D0D8" stroke-opacity="0.6" stroke-width="1" />
+      <g clip-path="url(#clipStat)"><polygon class="sweep" style="animation-delay:4.6s" points="-60,0 -4,0 -24,84 -80,84" fill="url(#sweepGrad)" opacity="1" /></g>
+      <rect class="ab" style="animation-delay:-2.5s" x="0" y="14" width="4" height="56" rx="2" fill="#4ADE80" />
+      <rect x="18" y="21" width="42" height="42" rx="9" fill="#4ADE80" fill-opacity="0.15" stroke="#4ADE80" stroke-opacity="0.45" stroke-width="1" />
+      <g class="fb ic-glow" style="animation-delay:-2.25s">
+        <circle cx="36.5" cy="37.5" r="3.8" fill="none" stroke="#4ADE80" stroke-width="2" />
+        <path d="M29.5 49.5c0-3.5 3.1-5.8 7-5.8s7 2.3 7 5.8" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" />
+        <path d="M44.5 38.2c1.8.4 3 1.8 3 3.6" fill="none" stroke="#4ADE80" stroke-width="1.8" stroke-linecap="round" />
+      </g>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.40s;animation-duration:0.23s">0</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.62s;animation-duration:0.23s">3</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:2.85s;animation-duration:0.23s">5</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:3.08s;animation-duration:0.23s">7</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:3.30s;animation-duration:0.23s">8</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:3.52s;animation-duration:0.23s">10</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:3.75s;animation-duration:0.23s">11</text>
+      <text x="74" y="42" class="font-sans stat-num cf" style="animation-delay:3.97s;animation-duration:0.23s">12</text>
+      <text x="74" y="42" class="font-sans stat-num cr" style="animation-delay:4.20s">13</text>
+      <text x="74" y="62" class="font-sans stat-label">Followers</text>
+    </g>
+  </g>
+
+  
+  <g id="contribution-history" transform="translate(24, 322)">
+    <text x="2" y="14" class="font-sans section-title">Contribution History</text>
+
+    
+    <g transform="translate(0, 24)">
+      <rect width="566" height="198" rx="10" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+      <rect class="ov gp" style="animation-delay:-2.58s;animation-duration:4.30s" x="-1.5" y="-1.5" width="569" height="201" rx="11.5" fill="none" stroke="#2F81F7" stroke-opacity="0.22" stroke-width="3" />
+      <rect class="ov gp" style="animation-delay:-2.58s;animation-duration:4.30s" width="566" height="198" rx="10" fill="none" stroke="#39D0D8" stroke-opacity="0.6" stroke-width="1" />
+      <text x="18" y="26" class="font-sans heatmap-title">2025 Contribution History</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:1.00s;animation-duration:0.15s">0 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:1.15s;animation-duration:0.15s">56 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:1.29s;animation-duration:0.15s">104 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:1.44s;animation-duration:0.15s">144 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:1.58s;animation-duration:0.15s">178 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:1.73s;animation-duration:0.15s">206 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:1.88s;animation-duration:0.15s">228 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:2.02s;animation-duration:0.15s">245 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:2.17s;animation-duration:0.15s">258 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:2.32s;animation-duration:0.15s">267 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:2.46s;animation-duration:0.15s">273 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:2.61s;animation-duration:0.15s">277 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:2.75s;animation-duration:0.15s">279 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cr" style="animation-delay:2.90s">280 Contributions</text>
+
+      
+      <g transform="translate(18, 42)" class="font-sans month-lbl">
+        <text x="0" y="0">Jan</text>
+        <text x="44" y="0">Feb</text>
+        <text x="86" y="0">Mar</text>
+        <text x="130" y="0">Apr</text>
+        <text x="173" y="0">May</text>
+        <text x="217" y="0">Jun</text>
+        <text x="260" y="0">Jul</text>
+        <text x="304" y="0">Aug</text>
+        <text x="347" y="0">Sep</text>
+        <text x="390" y="0">Oct</text>
+        <text x="434" y="0">Nov</text>
+        <text x="477" y="0">Dec</text>
+      </g>
+
+      
+      <g id="heatmap-2025" transform="translate(18, 50)">
+        <g class="hc" style="animation-delay:1.03s">
+          <rect x="10" y="20" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <g class="hc" style="animation-delay:1.10s">
+          <rect x="30" y="10" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <g class="hc" style="animation-delay:1.20s">
+          <rect x="60" y="30" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:1.24s">
+          <rect x="70" y="20" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <g class="hc" style="animation-delay:1.31s">
+          <rect x="90" y="40" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <g class="hc" style="animation-delay:1.37s">
+          <rect x="110" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="110" y="20" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:1.44s">
+          <rect x="130" y="30" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <g class="hc" style="animation-delay:1.51s">
+          <rect x="150" y="50" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <g class="hc" style="animation-delay:1.58s">
+          <rect x="170" y="10" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:1.61s">
+          <rect x="180" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="180" y="30" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <g class="hc" style="animation-delay:1.68s">
+          <rect x="200" y="40" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:1.75s">
+          <rect x="220" y="0" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+          <rect x="220" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="220" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:1.78s">
+          <rect x="230" y="20" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:1.82s">
+          <rect x="240" y="10" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+          <rect x="240" y="40" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:1.88s">
+          <rect x="260" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="260" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="260" y="30" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:1.92s">
+          <rect x="270" y="10" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+          <rect x="270" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:1.95s">
+          <rect x="280" y="30" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <g class="hc" style="animation-delay:1.99s">
+          <rect x="290" y="0" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+          <rect x="290" y="20" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:2.05s">
+          <rect x="310" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="310" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="310" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="310" y="40" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:2.09s">
+          <rect x="320" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="320" y="30" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <g class="hc" style="animation-delay:2.12s">
+          <rect x="330" y="10" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:2.16s">
+          <rect x="340" y="50" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <g class="hc" style="animation-delay:2.19s">
+          <rect x="350" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="350" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="350" y="30" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:2.22s">
+          <rect x="360" y="10" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+          <rect x="360" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="360" y="40" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <g class="hc" style="animation-delay:2.26s">
+          <rect x="370" y="20" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <g class="hc" style="animation-delay:2.33s">
+          <rect x="390" y="0" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+          <rect x="390" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="390" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="390" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:2.36s">
+          <rect x="400" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="400" y="20" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+          <rect x="400" y="30" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <g class="hc" style="animation-delay:2.39s">
+          <rect x="410" y="20" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+          <rect x="410" y="40" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <g class="hc" style="animation-delay:2.46s">
+          <rect x="430" y="10" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+          <rect x="430" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="430" y="30" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:2.50s">
+          <rect x="440" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="440" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:2.53s">
+          <rect x="450" y="10" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+          <rect x="450" y="40" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <g class="hc" style="animation-delay:2.60s">
+          <rect x="470" y="0" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+          <rect x="470" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="470" y="30" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="470" y="40" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:2.63s">
+          <rect x="480" y="10" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+          <rect x="480" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="480" y="30" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <g class="hc" style="animation-delay:2.67s">
+          <rect x="490" y="20" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:2.70s">
+          <rect x="500" y="10" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+          <rect x="500" y="30" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <rect class="hp" style="animation-duration:3.45s;animation-delay:8.55s" x="450" y="40" width="7.5" height="7.5" rx="1.6" fill="#26A641" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:5.14s;animation-delay:4.71s" x="470" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:5.95s;animation-delay:9.32s" x="500" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:5.03s;animation-delay:7.58s" x="280" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:3.64s;animation-delay:4.58s" x="270" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:4.68s;animation-delay:4.80s" x="430" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:3.73s;animation-delay:5.71s" x="320" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:3.28s;animation-delay:6.82s" x="310" y="40" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:4.43s;animation-delay:8.71s" x="360" y="40" width="7.5" height="7.5" rx="1.6" fill="#26A641" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:4.65s;animation-delay:7.70s" x="360" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:4.60s;animation-delay:7.81s" x="410" y="40" width="7.5" height="7.5" rx="1.6" fill="#26A641" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:4.48s;animation-delay:5.89s" x="180" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:5.99s;animation-delay:9.48s" x="110" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:5.55s;animation-delay:8.04s" x="310" y="20" width="7.5" height="7.5" rx="1.6" fill="#7EE787" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:4.08s;animation-delay:5.65s" x="260" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:4.01s;animation-delay:4.85s" x="170" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+      </g>
+
+      
+      <g transform="translate(18, 50)" opacity="0.55">
+        <rect x="0" y="0" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="0" y="10" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="0" y="20" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="0" y="30" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="0" y="40" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="0" y="50" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="0" y="60" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="20" y="0" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="20" y="10" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="20" y="20" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="20" y="30" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="20" y="40" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="20" y="50" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="20" y="60" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="40" y="0" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="40" y="10" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="40" y="20" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="40" y="30" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="40" y="40" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="40" y="50" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+        <rect x="40" y="60" width="7.5" height="7.5" rx="1.6" fill="#142B49" />
+      </g>
+
+      
+      <g transform="translate(18, 134)">
+        <text x="0" y="8" class="font-sans legend-lbl">Less</text>
+        <rect x="28" y="0" width="8" height="8" rx="1.6" fill="#142B49" stroke="#1C568A" stroke-width="0.6" />
+        <rect x="40" y="0" width="8" height="8" rx="1.6" fill="#0E4429" />
+        <rect x="52" y="0" width="8" height="8" rx="1.6" fill="#006D32" />
+        <rect x="64" y="0" width="8" height="8" rx="1.6" fill="#26A641" />
+        <rect x="76" y="0" width="8" height="8" rx="1.6" fill="#39D353" />
+        <text x="90" y="8" class="font-sans legend-lbl">More</text>
+        <text x="530" y="8" text-anchor="end" class="font-sans legend-lbl">Jan – Dec 2025</text>
+      </g>
+    </g>
+
+    
+    <g transform="translate(586, 24)">
+      <rect width="566" height="198" rx="10" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+      <rect class="ov gp" style="animation-delay:-3.01s;animation-duration:4.65s" x="-1.5" y="-1.5" width="569" height="201" rx="11.5" fill="none" stroke="#2F81F7" stroke-opacity="0.22" stroke-width="3" />
+      <rect class="ov gp" style="animation-delay:-3.01s;animation-duration:4.65s" width="566" height="198" rx="10" fill="none" stroke="#39D0D8" stroke-opacity="0.6" stroke-width="1" />
+      <text x="18" y="26" class="font-sans heatmap-title">2026 Contribution History</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:2.90s;animation-duration:0.15s">0 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:3.05s;animation-duration:0.15s">250 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:3.19s;animation-duration:0.15s">464 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:3.34s;animation-duration:0.15s">645 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:3.48s;animation-duration:0.15s">796 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:3.63s;animation-duration:0.15s">919 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:3.78s;animation-duration:0.15s">1,018 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:3.92s;animation-duration:0.15s">1,096 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:4.07s;animation-duration:0.15s">1,153 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:4.22s;animation-duration:0.15s">1,195 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:4.36s;animation-duration:0.15s">1,223 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:4.51s;animation-duration:0.15s">1,240 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cf" style="animation-delay:4.65s;animation-duration:0.15s">1,248 Contributions</text>
+      <text x="548" y="26" text-anchor="end" class="font-sans heatmap-total cr" style="animation-delay:4.80s">1,252 Contributions</text>
+
+      
+      <g transform="translate(18, 42)" class="font-sans month-lbl">
+        <text x="0" y="0">Jan</text>
+        <text x="44" y="0">Feb</text>
+        <text x="86" y="0">Mar</text>
+        <text x="130" y="0">Apr</text>
+        <text x="173" y="0">May</text>
+        <text x="217" y="0">Jun</text>
+        <text x="260" y="0">Jul</text>
+        <text x="304" y="0">Aug</text>
+        <text x="347" y="0">Sep</text>
+        <text x="390" y="0">Oct</text>
+        <text x="434" y="0">Nov</text>
+        <text x="477" y="0">Dec</text>
+      </g>
+
+      
+      <g id="heatmap-2026" transform="translate(18, 50)">
+        <g class="hc" style="animation-delay:2.90s">
+          <rect x="0" y="10" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <g class="hc" style="animation-delay:2.97s">
+          <rect x="20" y="20" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:3.01s">
+          <rect x="30" y="30" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <g class="hc" style="animation-delay:3.08s">
+          <rect x="50" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:3.12s">
+          <rect x="60" y="20" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:3.19s">
+          <rect x="80" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="80" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+        </g>
+        <g class="hc" style="animation-delay:3.23s">
+          <rect x="90" y="10" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+          <rect x="90" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:3.26s">
+          <rect x="100" y="0" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="100" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="100" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="100" y="30" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:3.30s">
+          <rect x="110" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="110" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="110" y="30" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="110" y="40" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:3.33s">
+          <rect x="120" y="0" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+          <rect x="120" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="120" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="120" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="120" y="50" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:3.37s">
+          <rect x="130" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="130" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="130" y="30" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="130" y="40" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:3.41s">
+          <rect x="140" y="0" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="140" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="140" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="140" y="30" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:3.44s">
+          <rect x="150" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="150" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="150" y="30" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="150" y="40" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:3.48s">
+          <rect x="160" y="0" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+          <rect x="160" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="160" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="160" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:3.51s">
+          <rect x="170" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="170" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="170" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="170" y="40" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:3.55s">
+          <rect x="180" y="0" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="180" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="180" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="180" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:3.59s">
+          <rect x="190" y="10" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+          <rect x="190" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="190" y="30" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="190" y="50" width="7.5" height="7.5" rx="1.6" fill="#0E4429" />
+        </g>
+        <g class="hc" style="animation-delay:3.62s">
+          <rect x="200" y="0" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="200" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="200" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="200" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:3.66s">
+          <rect x="210" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="210" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="210" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="210" y="40" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:3.70s">
+          <rect x="220" y="0" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="220" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="220" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="220" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:3.73s">
+          <rect x="230" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="230" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="230" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="230" y="40" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:3.77s">
+          <rect x="240" y="0" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+          <rect x="240" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="240" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="240" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:3.80s">
+          <rect x="250" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="250" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="250" y="30" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="250" y="40" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:3.84s">
+          <rect x="260" y="0" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="260" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="260" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="260" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:3.88s">
+          <rect x="270" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="270" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="270" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="270" y="50" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:3.91s">
+          <rect x="280" y="0" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="280" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="280" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="280" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:3.95s">
+          <rect x="290" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="290" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="290" y="30" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="290" y="40" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:3.99s">
+          <rect x="300" y="0" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="300" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="300" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="300" y="30" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:4.02s">
+          <rect x="310" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="310" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="310" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="310" y="40" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:4.06s">
+          <rect x="320" y="0" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="320" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="320" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="320" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:4.09s">
+          <rect x="330" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="330" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="330" y="30" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="330" y="40" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:4.13s">
+          <rect x="340" y="0" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+          <rect x="340" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="340" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="340" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:4.17s">
+          <rect x="350" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="350" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="350" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="350" y="40" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:4.20s">
+          <rect x="360" y="0" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="360" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="360" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="360" y="30" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:4.24s">
+          <rect x="370" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="370" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="370" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:4.27s">
+          <rect x="380" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="380" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="380" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:4.31s">
+          <rect x="390" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="390" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="390" y="30" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:4.35s">
+          <rect x="400" y="10" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+          <rect x="400" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="400" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:4.38s">
+          <rect x="410" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="410" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="410" y="30" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:4.46s">
+          <rect x="430" y="20" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:4.49s">
+          <rect x="440" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <g class="hc" style="animation-delay:4.53s">
+          <rect x="450" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+        </g>
+        <g class="hc" style="animation-delay:4.56s">
+          <rect x="460" y="10" width="7.5" height="7.5" rx="1.6" fill="#006D32" />
+        </g>
+        <g class="hc" style="animation-delay:4.60s">
+          <rect x="470" y="20" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+          <rect x="470" y="30" width="7.5" height="7.5" rx="1.6" fill="#39D353" />
+          <rect x="470" y="40" width="7.5" height="7.5" rx="1.6" fill="#26A641" />
+        </g>
+        <rect class="hp" style="animation-duration:3.44s;animation-delay:8.06s" x="140" y="10" width="7.5" height="7.5" rx="1.6" fill="#7EE787" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:5.90s;animation-delay:10.19s" x="330" y="10" width="7.5" height="7.5" rx="1.6" fill="#7EE787" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:3.53s;animation-delay:7.63s" x="260" y="0" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:3.48s;animation-delay:6.70s" x="320" y="0" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:5.43s;animation-delay:7.29s" x="120" y="0" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:4.77s;animation-delay:8.64s" x="60" y="20" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:3.73s;animation-delay:10.06s" x="0" y="10" width="7.5" height="7.5" rx="1.6" fill="#26A641" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:3.57s;animation-delay:9.62s" x="210" y="10" width="7.5" height="7.5" rx="1.6" fill="#7EE787" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:3.53s;animation-delay:8.50s" x="200" y="30" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:3.80s;animation-delay:7.75s" x="110" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:5.92s;animation-delay:10.42s" x="370" y="30" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:4.05s;animation-delay:10.82s" x="310" y="30" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:3.79s;animation-delay:8.37s" x="320" y="30" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:5.59s;animation-delay:9.61s" x="340" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:3.48s;animation-delay:11.35s" x="120" y="10" width="7.5" height="7.5" rx="1.6" fill="#7EE787" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:3.80s;animation-delay:7.69s" x="200" y="0" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:5.36s;animation-delay:8.04s" x="240" y="30" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+        <rect class="hp" style="animation-duration:4.03s;animation-delay:6.77s" x="290" y="10" width="7.5" height="7.5" rx="1.6" fill="#39D353" stroke="#39D353" stroke-width="0.8" />
+      </g>
+
+      
+      <g transform="translate(18, 134)">
+        <text x="0" y="8" class="font-sans legend-lbl">Less</text>
+        <rect x="28" y="0" width="8" height="8" rx="1.6" fill="#142B49" stroke="#1C568A" stroke-width="0.6" />
+        <rect x="40" y="0" width="8" height="8" rx="1.6" fill="#0E4429" />
+        <rect x="52" y="0" width="8" height="8" rx="1.6" fill="#006D32" />
+        <rect x="64" y="0" width="8" height="8" rx="1.6" fill="#26A641" />
+        <rect x="76" y="0" width="8" height="8" rx="1.6" fill="#39D353" />
+        <text x="90" y="8" class="font-sans legend-lbl">More</text>
+        <text x="530" y="8" text-anchor="end" class="font-sans legend-lbl">Jan – Dec 2026</text>
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="achievements-trophies" transform="translate(24, 566)">
+    <text x="2" y="14" class="font-sans section-title">Achievements &amp; Trophies</text>
+
+    
+    
+    
+    <g class="rv" style="animation-delay:1.20s">
+    <g transform="translate(0, 24)">
+      <rect width="134" height="156" rx="10" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+      <rect class="ov gp" style="animation-delay:-3.44s;animation-duration:3.60s" x="-1.5" y="-1.5" width="137" height="159" rx="11.5" fill="none" stroke="#2F81F7" stroke-opacity="0.22" stroke-width="3" />
+      <rect class="ov gp" style="animation-delay:-3.44s;animation-duration:3.60s" width="134" height="156" rx="10" fill="none" stroke="#39D0D8" stroke-opacity="0.6" stroke-width="1" />
+      <text x="67" y="20" text-anchor="middle" class="font-sans ach-name">Commits</text>
+      <g class="tf" style="animation-duration:3.60s;animation-delay:-0.0s">
+        <circle class="ov fb halo" style="animation-delay:-0.00s" cx="67" cy="48" r="24" fill="url(#haloGold)" />
+        <path d="M55 34h24v12c0 6.6-5.4 12-12 12s-12-5.4-12-12V34z" fill="url(#trophyGold)" />
+        <path d="M55 37h-5c0 5.5 2.5 9 5 10.5M79 37h5c0 5.5-2.5 9-5 10.5" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" />
+        <rect x="64" y="58" width="6" height="6" fill="#D97706" />
+        <rect x="57" y="64" width="20" height="4" rx="1.5" fill="url(#trophyGold)" />
+        <g clip-path="url(#clipT0)"><polygon class="shine" style="animation-delay:0.8s" points="16,24 28,24 22,74 10,74" fill="url(#shineGrad)" /></g>
+      </g>
+      <text x="67" y="92" text-anchor="middle" class="font-sans ach-title">Super Committer</text>
+      <text x="67" y="138" text-anchor="middle" class="font-sans ach-pts" fill="#F59E0B">1.2k pt</text>
+    </g>
+    </g>
+
+    
+    <g class="rv" style="animation-delay:1.38s">
+    <g transform="translate(145.4, 24)">
+      <rect width="134" height="156" rx="10" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+      <rect class="ov gp" style="animation-delay:-3.87s;animation-duration:3.95s" x="-1.5" y="-1.5" width="137" height="159" rx="11.5" fill="none" stroke="#2F81F7" stroke-opacity="0.22" stroke-width="3" />
+      <rect class="ov gp" style="animation-delay:-3.87s;animation-duration:3.95s" width="134" height="156" rx="10" fill="none" stroke="#39D0D8" stroke-opacity="0.6" stroke-width="1" />
+      <text x="67" y="20" text-anchor="middle" class="font-sans ach-name">PullRequest</text>
+      <g class="tf" style="animation-duration:4.05s;animation-delay:-0.7s">
+        <circle class="ov fb halo" style="animation-delay:-0.55s" cx="67" cy="48" r="24" fill="url(#haloPink)" />
+        <polygon points="57,32 65,32 61,45 53,45" fill="#DB2777" />
+        <polygon points="69,32 77,32 81,45 73,45" fill="#F472B6" />
+        <circle cx="67" cy="54" r="11" fill="url(#trophyPink)" stroke="#FBCFE8" stroke-width="1.2" />
+        <path d="M67 48l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#FFF1F2" />
+        <g clip-path="url(#clipT1)"><polygon class="shine" style="animation-delay:1.3s" points="16,24 28,24 22,74 10,74" fill="url(#shineGrad)" /></g>
+      </g>
+      <text x="67" y="92" text-anchor="middle" class="font-sans ach-title">Ultra Puller</text>
+      <text x="67" y="138" text-anchor="middle" class="font-sans ach-pts" fill="#F472B6">128 pt</text>
+    </g>
+    </g>
+
+    
+    <g class="rv" style="animation-delay:1.56s">
+    <g transform="translate(290.8, 24)">
+      <rect width="134" height="156" rx="10" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+      <rect class="ov gp" style="animation-delay:-0.30s;animation-duration:4.30s" x="-1.5" y="-1.5" width="137" height="159" rx="11.5" fill="none" stroke="#2F81F7" stroke-opacity="0.22" stroke-width="3" />
+      <rect class="ov gp" style="animation-delay:-0.30s;animation-duration:4.30s" width="134" height="156" rx="10" fill="none" stroke="#39D0D8" stroke-opacity="0.6" stroke-width="1" />
+      <text x="67" y="20" text-anchor="middle" class="font-sans ach-name">Repositories</text>
+      <g class="tf" style="animation-duration:4.50s;animation-delay:-1.4s">
+        <circle class="ov fb halo" style="animation-delay:-1.10s" cx="67" cy="48" r="24" fill="url(#haloCyan)" />
+        <path d="M54 34h26v13c0 9.5-13 18-13 18s-13-8.5-13-18V34z" fill="url(#trophyCyan)" />
+        <circle cx="67" cy="46" r="5" fill="#07152D" />
+        <g clip-path="url(#clipT2)"><polygon class="shine" style="animation-delay:1.8s" points="16,24 28,24 22,74 10,74" fill="url(#shineGrad)" /></g>
+      </g>
+      <text x="67" y="92" text-anchor="middle" class="font-sans ach-title">Ultra Repo Creator</text>
+      <text x="67" y="138" text-anchor="middle" class="font-sans ach-pts" fill="#39D0D8">39 pt</text>
+    </g>
+    </g>
+
+    
+    <g class="rv" style="animation-delay:1.74s">
+    <g transform="translate(436.2, 24)">
+      <rect width="134" height="156" rx="10" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+      <rect class="ov gp" style="animation-delay:-0.73s;animation-duration:4.65s" x="-1.5" y="-1.5" width="137" height="159" rx="11.5" fill="none" stroke="#2F81F7" stroke-opacity="0.22" stroke-width="3" />
+      <rect class="ov gp" style="animation-delay:-0.73s;animation-duration:4.65s" width="134" height="156" rx="10" fill="none" stroke="#39D0D8" stroke-opacity="0.6" stroke-width="1" />
+      <text x="67" y="20" text-anchor="middle" class="font-sans ach-name">Stars</text>
+      <g class="tf" style="animation-duration:4.95s;animation-delay:-2.1s">
+        <circle class="ov fb halo" style="animation-delay:-1.65s" cx="67" cy="48" r="24" fill="url(#haloGold)" />
+        <circle cx="67" cy="49" r="16" fill="#F59E0B" fill-opacity="0.18" />
+        <path d="M67 34l4.3 8.8 9.7 1.4-7 6.8 1.7 9.6-8.7-4.6-8.7 4.6 1.7-9.6-7-6.8 9.7-1.4z" fill="url(#trophyGold)" />
+        <g clip-path="url(#clipT3)"><polygon class="shine" style="animation-delay:2.3s" points="16,24 28,24 22,74 10,74" fill="url(#shineGrad)" /></g>
+        <g transform="translate(47 38)"><path class="fb spk" style="animation-delay:0.0s" d="M0 -4.5L1.1 -1.1L4.5 0L1.1 1.1L0 4.5L-1.1 1.1L-4.5 0L-1.1 -1.1Z" fill="#FFE082" /></g>
+        <g transform="translate(88 40)"><path class="fb spk" style="animation-delay:0.9s" d="M0 -4.5L1.1 -1.1L4.5 0L1.1 1.1L0 4.5L-1.1 1.1L-4.5 0L-1.1 -1.1Z" fill="#F59E0B" /></g>
+        <g transform="translate(49 63)"><path class="fb spk" style="animation-delay:1.7s" d="M0 -4.5L1.1 -1.1L4.5 0L1.1 1.1L0 4.5L-1.1 1.1L-4.5 0L-1.1 -1.1Z" fill="#F59E0B" /></g>
+        <g transform="translate(86 64)"><path class="fb spk" style="animation-delay:0.45s" d="M0 -4.5L1.1 -1.1L4.5 0L1.1 1.1L0 4.5L-1.1 1.1L-4.5 0L-1.1 -1.1Z" fill="#FFE082" /></g>
+      </g>
+      <text x="67" y="92" text-anchor="middle" class="font-sans ach-title">High Star</text>
+      <text x="67" y="138" text-anchor="middle" class="font-sans ach-pts" fill="#F59E0B">63 pt</text>
+    </g>
+    </g>
+
+    
+    <g class="rv" style="animation-delay:1.92s">
+    <g transform="translate(581.6, 24)">
+      <rect width="134" height="156" rx="10" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+      <rect class="ov gp" style="animation-delay:-1.16s;animation-duration:3.60s" x="-1.5" y="-1.5" width="137" height="159" rx="11.5" fill="none" stroke="#2F81F7" stroke-opacity="0.22" stroke-width="3" />
+      <rect class="ov gp" style="animation-delay:-1.16s;animation-duration:3.60s" width="134" height="156" rx="10" fill="none" stroke="#39D0D8" stroke-opacity="0.6" stroke-width="1" />
+      <text x="67" y="20" text-anchor="middle" class="font-sans ach-name">Issues</text>
+      <g class="tf" style="animation-duration:3.60s;animation-delay:-2.8s">
+        <circle class="ov fb halo" style="animation-delay:-2.20s" cx="67" cy="48" r="24" fill="url(#haloGreen)" />
+        <circle cx="67" cy="49" r="15" fill="url(#trophyGreen)" />
+        <circle cx="67" cy="49" r="9.5" fill="none" stroke="#DCFCE7" stroke-width="2.2" />
+        <circle cx="67" cy="49" r="3" fill="#DCFCE7" />
+        <g clip-path="url(#clipT4)"><polygon class="shine" style="animation-delay:2.8s" points="16,24 28,24 22,74 10,74" fill="url(#shineGrad)" /></g>
+      </g>
+      <text x="67" y="92" text-anchor="middle" class="font-sans ach-title">High Issuer</text>
+      <text x="67" y="138" text-anchor="middle" class="font-sans ach-pts" fill="#4ADE80">43 pt</text>
+    </g>
+    </g>
+
+    
+    <g class="rv" style="animation-delay:2.10s">
+    <g transform="translate(727, 24)">
+      <rect width="134" height="156" rx="10" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+      <rect class="ov gp" style="animation-delay:-1.59s;animation-duration:3.95s" x="-1.5" y="-1.5" width="137" height="159" rx="11.5" fill="none" stroke="#2F81F7" stroke-opacity="0.22" stroke-width="3" />
+      <rect class="ov gp" style="animation-delay:-1.59s;animation-duration:3.95s" width="134" height="156" rx="10" fill="none" stroke="#39D0D8" stroke-opacity="0.6" stroke-width="1" />
+      <text x="67" y="20" text-anchor="middle" class="font-sans ach-name">Followers</text>
+      <g class="tf" style="animation-duration:4.05s;animation-delay:-3.5s">
+        <circle class="ov fb halo" style="animation-delay:-2.75s" cx="67" cy="48" r="24" fill="url(#haloBlue)" />
+        <rect x="52" y="35" width="30" height="26" rx="7" fill="url(#trophyBlue)" />
+        <circle cx="63" cy="45" r="3.2" fill="#EFF6FF" />
+        <circle cx="71.5" cy="45" r="2.6" fill="#BFDBFE" />
+        <path d="M57.5 55.5c0-2.8 2.4-4.5 5.5-4.5s5.5 1.7 5.5 4.5" fill="none" stroke="#EFF6FF" stroke-width="2" stroke-linecap="round" />
+        <g clip-path="url(#clipT5)"><polygon class="shine" style="animation-delay:3.3s" points="16,24 28,24 22,74 10,74" fill="url(#shineGrad)" /></g>
+      </g>
+      <text x="67" y="92" text-anchor="middle" class="font-sans ach-title">Many Friends</text>
+      <text x="67" y="138" text-anchor="middle" class="font-sans ach-pts" fill="#60A5FA">13 pt</text>
+    </g>
+    </g>
+
+    
+    <g class="rv" style="animation-delay:2.28s">
+    <g transform="translate(872.4, 24)">
+      <rect width="134" height="156" rx="10" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+      <rect class="ov gp" style="animation-delay:-2.02s;animation-duration:4.30s" x="-1.5" y="-1.5" width="137" height="159" rx="11.5" fill="none" stroke="#2F81F7" stroke-opacity="0.22" stroke-width="3" />
+      <rect class="ov gp" style="animation-delay:-2.02s;animation-duration:4.30s" width="134" height="156" rx="10" fill="none" stroke="#39D0D8" stroke-opacity="0.6" stroke-width="1" />
+      <text x="67" y="20" text-anchor="middle" class="font-sans ach-name">Experience</text>
+      <g class="tf" style="animation-duration:4.50s;animation-delay:-4.2s">
+        <circle class="ov fb halo" style="animation-delay:-3.30s" cx="67" cy="48" r="24" fill="url(#haloOrange)" />
+        <polygon points="67,33 78,44 67,64 56,44" fill="url(#trophyOrange)" />
+        <circle cx="67" cy="46" r="4" fill="#FFF7ED" />
+        <g clip-path="url(#clipT6)"><polygon class="shine" style="animation-delay:3.8s" points="16,24 28,24 22,74 10,74" fill="url(#shineGrad)" /></g>
+      </g>
+      <text x="67" y="92" text-anchor="middle" class="font-sans ach-title">Newbie</text>
+      <text x="67" y="138" text-anchor="middle" class="font-sans ach-pts" fill="#FB923C">4 pt</text>
+    </g>
+    </g>
+
+    
+    <g class="rv" style="animation-delay:2.46s">
+    <g transform="translate(1017.8, 24)">
+      <rect width="134" height="156" rx="10" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+      <rect class="ov gp" style="animation-delay:-2.45s;animation-duration:4.65s" x="-1.5" y="-1.5" width="137" height="159" rx="11.5" fill="none" stroke="#2F81F7" stroke-opacity="0.22" stroke-width="3" />
+      <rect class="ov gp" style="animation-delay:-2.45s;animation-duration:4.65s" width="134" height="156" rx="10" fill="none" stroke="#39D0D8" stroke-opacity="0.6" stroke-width="1" />
+      <text x="67" y="20" text-anchor="middle" class="font-sans ach-name">Reviews</text>
+      <g class="tf" style="animation-duration:4.95s;animation-delay:-4.9s">
+        <circle class="ov fb halo" style="animation-delay:-3.85s" cx="67" cy="48" r="24" fill="url(#haloGray)" />
+        <circle cx="67" cy="49" r="14" fill="#173863" stroke="#3B5B85" stroke-width="1.8" />
+        <text x="67" y="54" text-anchor="middle" class="font-sans" font-size="14" font-weight="800" fill="#8FA6C2">?</text>
+        <g clip-path="url(#clipT7)"><polygon class="shine" style="animation-delay:4.3s" points="16,24 28,24 22,74 10,74" fill="url(#shineGrad)" /></g>
+      </g>
+      <text x="67" y="92" text-anchor="middle" class="font-sans ach-title">Unknown</text>
+      <text x="67" y="138" text-anchor="middle" class="font-sans ach-pts" fill="#8FA6C2">0 pt</text>
+    </g>
+    </g>
+  </g>
+
+  
+  
+  <g id="contribution-streak" transform="translate(24, 782)">
+    <text x="2" y="14" class="font-sans section-title">Contribution Streak</text>
+
+    
+    <g transform="translate(0, 24)">
+      <rect width="276" height="122" rx="10" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+      <rect class="ov gp" style="animation-delay:-3.87s;animation-duration:3.95s" x="-1.5" y="-1.5" width="279" height="125" rx="11.5" fill="none" stroke="#2F81F7" stroke-opacity="0.22" stroke-width="3" />
+      <rect class="ov gp" style="animation-delay:-3.87s;animation-duration:3.95s" width="276" height="122" rx="10" fill="none" stroke="#39D0D8" stroke-opacity="0.6" stroke-width="1" />
+      <rect x="0" y="16" width="4" height="90" rx="2" fill="url(#cyanBlueGrad)" />
+      
+      <circle class="ov fb aura" cx="36" cy="44" r="22" fill="url(#flameAura)" />
+      <g class="flame" style="animation-duration:1.9s">
+        <path d="M36 28c0 0 11 9.5 11 20.5a11 11 0 1 1-22 0c0-5.2 2.5-9.8 5-13 0 3.5 2 5.5 4 5.5 1.5 0 2-3.5 2-13z" fill="url(#flameGrad)" filter="url(#softHighlight)" />
+      </g>
+      <text x="62" y="34" class="font-sans streak-head">LONGEST STREAK</text>
+      <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:2.00s;animation-duration:0.15s">0 Days</text>
+      <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:2.15s;animation-duration:0.15s">43 Days</text>
+      <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:2.29s;animation-duration:0.15s">80 Days</text>
+      <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:2.44s;animation-duration:0.15s">111 Days</text>
+      <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:2.58s;animation-duration:0.15s">137 Days</text>
+      <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:2.73s;animation-duration:0.15s">159 Days</text>
+      <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:2.88s;animation-duration:0.15s">176 Days</text>
+      <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:3.02s;animation-duration:0.15s">189 Days</text>
+      <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:3.17s;animation-duration:0.15s">199 Days</text>
+      <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:3.32s;animation-duration:0.15s">206 Days</text>
+      <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:3.46s;animation-duration:0.15s">211 Days</text>
+      <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:3.61s;animation-duration:0.15s">214 Days</text>
+      <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:3.75s;animation-duration:0.15s">215 Days</text>
+      <text x="62" y="72" class="font-sans streak-big cr" style="animation-delay:3.90s">216 Days</text>
+      <text x="62" y="96" class="font-sans streak-sub">March 15, 2026 – October 16, 2026</text>
+    </g>
+
+    
+    <g transform="translate(290, 24)">
+      <rect width="276" height="122" rx="10" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+      <rect class="ov gp" style="animation-delay:-0.30s;animation-duration:4.30s" x="-1.5" y="-1.5" width="279" height="125" rx="11.5" fill="none" stroke="#2F81F7" stroke-opacity="0.22" stroke-width="3" />
+      <rect class="ov gp" style="animation-delay:-0.30s;animation-duration:4.30s" width="276" height="122" rx="10" fill="none" stroke="#39D0D8" stroke-opacity="0.6" stroke-width="1" />
+      <rect x="0" y="16" width="4" height="90" rx="2" fill="#39D0D8" />
+      
+      <circle class="ov fb aura" style="animation-delay:-1.4s" cx="36" cy="44" r="22" fill="url(#flameAura)" />
+      <g class="flame" style="animation-duration:2.4s;animation-delay:-0.8s">
+        <path d="M36 28c0 0 11 9.5 11 20.5a11 11 0 1 1-22 0c0-5.2 2.5-9.8 5-13 0 3.5 2 5.5 4 5.5 1.5 0 2-3.5 2-13z" fill="#39D0D8" />
+      </g>
+      <text x="62" y="34" class="font-sans streak-head">CURRENT STREAK</text>
+      <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:2.25s;animation-duration:0.25s">0 Days</text>
+      <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:2.50s;animation-duration:0.25s">1 Day</text>
+      <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:2.75s;animation-duration:0.25s">2 Days</text>
+	  <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:3.00s;animation-duration:0.25s">3 Days</text>
+      <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:3.25s;animation-duration:0.25s">4 Days</text>
+      <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:3.50s;animation-duration:0.25s">5 Days</text>
+	  <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:3.75s;animation-duration:0.25s">6 Days</text>
+	  <text x="62" y="72" class="font-sans streak-big cf" style="animation-delay:4.00s;animation-duration:0.25s">7 Days</text>
+      <text x="62" y="72" class="font-sans streak-big cr" style="animation-delay:4.25s">8 Days</text>
+      <text x="62" y="96" class="font-sans streak-sub">Active daily contribution streak</text>
+    </g>
+  </g>
+
+  
+  <g id="most-used-languages" transform="translate(610, 782)">
+    <text x="2" y="14" class="font-sans section-title">Most Used Languages</text>
+
+    <g transform="translate(0, 24)">
+      <rect width="566" height="122" rx="10" fill="url(#cardGrad)" stroke="#1C568A" stroke-width="1" filter="url(#cardGlow)" />
+      <rect class="ov gp" style="animation-delay:-0.73s;animation-duration:4.65s" x="-1.5" y="-1.5" width="569" height="125" rx="11.5" fill="none" stroke="#2F81F7" stroke-opacity="0.22" stroke-width="3" />
+      <rect class="ov gp" style="animation-delay:-0.73s;animation-duration:4.65s" width="566" height="122" rx="10" fill="none" stroke="#39D0D8" stroke-opacity="0.6" stroke-width="1" />
+
+      
+      
+      <g class="bf" style="animation-duration:3.4s;animation-delay:-0.0s">
+      <g transform="translate(16, 16)">
+        <rect class="ov bglow" style="animation-delay:-0.0s" x="-1.5" y="-1.5" width="173" height="43" rx="9.5" fill="none" stroke="url(#pyGlow)" stroke-opacity="0.55" stroke-width="3" />
+        <rect width="170" height="40" rx="8" fill="#0A2140" stroke="#1C568A" stroke-width="1" />
+        <g clip-path="url(#clipBadge)"><polygon class="sweep-b" style="animation-delay:0.5s" points="-50,0 -6,0 -20,40 -64,40" fill="url(#sweepGrad)" /></g>
+        <g class="fb li" style="animation-delay:-0.0s">
+          <circle cx="20" cy="20" r="8" fill="#3776AB" />
+          <circle cx="25" cy="20" r="8" fill="#FFD43B" fill-opacity="0.9" />
+        </g>
+        <text x="42" y="24" class="font-sans lang-lbl">Python</text>
+      </g>
+      </g>
+
+      
+      <g class="bf" style="animation-duration:4.1s;animation-delay:-0.8s">
+      <g transform="translate(198, 16)">
+        <rect class="ov bglow" style="animation-delay:-0.6s" x="-1.5" y="-1.5" width="173" height="43" rx="9.5" fill="none" stroke="#39D0D8" stroke-opacity="0.55" stroke-width="3" />
+        <rect width="170" height="40" rx="8" fill="#0A2140" stroke="#1C568A" stroke-width="1" />
+        <g clip-path="url(#clipBadge)"><polygon class="sweep-b" style="animation-delay:1.2s" points="-50,0 -6,0 -20,40 -64,40" fill="url(#sweepGrad)" /></g>
+        <g class="fb li" style="animation-delay:-0.5s">
+          <ellipse cx="22" cy="15" rx="8" ry="3.2" fill="none" stroke="#39D0D8" stroke-width="1.8" />
+          <path d="M14 15v10c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V15" fill="none" stroke="#39D0D8" stroke-width="1.8" />
+        </g>
+        <text x="42" y="24" class="font-sans lang-lbl">SQL</text>
+      </g>
+      </g>
+
+      
+      <g class="bf" style="animation-duration:4.8s;animation-delay:-1.6s">
+      <g transform="translate(380, 16)">
+        <rect class="ov bglow" style="animation-delay:-1.2s" x="-1.5" y="-1.5" width="173" height="43" rx="9.5" fill="none" stroke="#2F81F7" stroke-opacity="0.55" stroke-width="3" />
+        <rect width="170" height="40" rx="8" fill="#0A2140" stroke="#1C568A" stroke-width="1" />
+        <g clip-path="url(#clipBadge)"><polygon class="sweep-b" style="animation-delay:1.9s" points="-50,0 -6,0 -20,40 -64,40" fill="url(#sweepGrad)" /></g>
+        <g class="fb li" style="animation-delay:-1.0s">
+          <circle cx="22" cy="20" r="10" fill="#2F81F7" fill-opacity="0.22" stroke="#2F81F7" stroke-width="1.5" />
+          <text x="22" y="23.5" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="800" fill="#60A5FA">C++</text>
+        </g>
+        <text x="42" y="24" class="font-sans lang-lbl">C++</text>
+      </g>
+      </g>
+
+      
+      <g class="bf" style="animation-duration:3.4s;animation-delay:-2.4s">
+      <g transform="translate(16, 66)">
+        <rect class="ov bglow" style="animation-delay:-1.8s" x="-1.5" y="-1.5" width="173" height="43" rx="9.5" fill="none" stroke="#E34F26" stroke-opacity="0.55" stroke-width="3" />
+        <rect width="170" height="40" rx="8" fill="#0A2140" stroke="#1C568A" stroke-width="1" />
+        <g clip-path="url(#clipBadge)"><polygon class="sweep-b" style="animation-delay:2.6s" points="-50,0 -6,0 -20,40 -64,40" fill="url(#sweepGrad)" /></g>
+        <g class="fb li" style="animation-delay:-1.5s">
+          <polygon points="15,12 29,12 27.7,26.5 22,28.5 16.3,26.5" fill="#E34F26" />
+        </g>
+        <text x="42" y="24" class="font-sans lang-lbl">HTML</text>
+      </g>
+      </g>
+
+      
+      <g class="bf" style="animation-duration:4.1s;animation-delay:-3.2s">
+      <g transform="translate(198, 66)">
+        <rect class="ov bglow" style="animation-delay:-2.4s" x="-1.5" y="-1.5" width="173" height="43" rx="9.5" fill="none" stroke="#2965F1" stroke-opacity="0.55" stroke-width="3" />
+        <rect width="170" height="40" rx="8" fill="#0A2140" stroke="#1C568A" stroke-width="1" />
+        <g clip-path="url(#clipBadge)"><polygon class="sweep-b" style="animation-delay:3.3s" points="-50,0 -6,0 -20,40 -64,40" fill="url(#sweepGrad)" /></g>
+        <g class="fb li" style="animation-delay:-2.0s">
+          <polygon points="15,12 29,12 27.7,26.5 22,28.5 16.3,26.5" fill="#2965F1" />
+        </g>
+        <text x="42" y="24" class="font-sans lang-lbl">CSS</text>
+      </g>
+      </g>
+
+      
+      <g class="bf" style="animation-duration:4.8s;animation-delay:-4.0s">
+      <g transform="translate(380, 66)">
+        <rect class="ov bglow" style="animation-delay:-3.0s" x="-1.5" y="-1.5" width="173" height="43" rx="9.5" fill="none" stroke="#F7DF1E" stroke-opacity="0.55" stroke-width="3" />
+        <rect width="170" height="40" rx="8" fill="#0A2140" stroke="#1C568A" stroke-width="1" />
+        <g clip-path="url(#clipBadge)"><polygon class="sweep-b" style="animation-delay:4.0s" points="-50,0 -6,0 -20,40 -64,40" fill="url(#sweepGrad)" /></g>
+        <g class="fb li" style="animation-delay:-2.5s">
+          <rect x="14" y="12" width="16" height="16" rx="3" fill="#F7DF1E" />
+          <text x="22" y="23.5" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="800" fill="#07152D">JS</text>
+        </g>
+        <text x="42" y="24" class="font-sans lang-lbl">JavaScript</text>
+      </g>
+      </g>
+    </g>
+  </g>
+
+  
+  <text x="1176" y="984" text-anchor="end" class="font-sans streak-sub">GitHub Analytics • 2025 – 2026</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToyN2VhNDAwOC1mMmRlLTRkZWQtODk4Zi1hYmY1YTI2MWI1ZTQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMWBBtpqG03KLB3xONusxCIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3ZGY4NWFlZi0xZjI0LTQ3MTctOGJhMy0zOTQ3NTY1OGM0ZGZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo/vypi/0wKAr3Vlp+7twC2QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggNZY1kQ9DGYsyymmn6EXtGbJReAoYJ1ACjPVWt3w/J/SkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaH5B0DnWhv04OPvzQh6vpdwAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRKAAAAAAAAAAAAAGRoYXNoWCDsZtJywIZbdWk1ayqBsWnicIrhRwMCswic2SHAPDfLOWRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBoAAXwFZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjI3ZWE0MDA4LWYyZGUtNGRlZC04OThmLWFiZjVhMjYxYjVlNC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjAxZWYwYzJmLTdmZGQtNGVhYy1iZWVmLTNhMDY1ZjUxZDQ1MnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCA1ljWRD0MZizLKaafoRe0ZslF4ChgnUAKM9Va3fD8n9KJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggl25AczTtKKI+H0dDojBkYz/pmzVFeaKUG+CGVGpkqHaiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggYzJTV+gvc8Us5n+FMpFgRQBu30ymL6dVSS1PwW4QSLZ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFbLOApNBsm3FQOL1sr38/v4vuB803/IBgdfLHOm8xuoNfrDp91SvyUsTn371HuVMj7LdiUas2actsPmz2/ISos=</c2pa:manifest></metadata></svg>
